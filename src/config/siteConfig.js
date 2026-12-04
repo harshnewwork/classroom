@@ -29,7 +29,7 @@ export const siteConfig = {
     email: 'info@mentorsstudio.co.in',
     address: {
       floorUnit: 'Unit 204, Second Floor',
-      mallName: 'Hong Kong Bazaar Mall',
+    mallName: 'Vensej Mall',
       street: 'Golf Course Extension Road, Sector 57',
       locality: 'Sector 57, Golf Course Extension Road',
       city: 'Gurugram',

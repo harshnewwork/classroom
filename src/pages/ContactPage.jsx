@@ -41,9 +41,13 @@ const timeOpts = [
 
 const cabinOpts = [
   '4 seats (Cabin A/B)',
-  '8 seats (Cabin C)',
-  '10 seats (Cabin D/E/F)',
-  '12 seats (Cabin G/H)',
+  '8 seats (Cabin C/D)',
+  '12 seats (Cabin E/F)',
+  '30 seats (Cabin G)',
+  'Open Seating (10 seats)',
+  'Art & Craft (16 seats)',
+  'Botany (20 seats)',
+  'Not sure yet',
   '30 seats (Seminar Hall)',
   '10 seats (Arts & Crafts Area)',
   '10 seats (Balcony / Outdoor Area)',
@@ -441,7 +445,7 @@ export function ContactPage() {
 
               <div className="mb-8">
                 <Field label="Additional Requirements & Quoted Notes" id="notes">
-                  <textarea id="notes" rows={3} placeholder="Special equipment, projector requests, or student requirements..." value={form.notes} onChange={set('notes')} className={`${inputCls()} resize-none`} />
+                  <textarea id="notes" rows={3} placeholder="Special equipment, display requests, or student requirements..." value={form.notes} onChange={set('notes')} className={`${inputCls()} resize-none`} />
                 </Field>
               </div>
 

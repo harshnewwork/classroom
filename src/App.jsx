@@ -6,6 +6,7 @@ import { Footer }           from './components/Footer';
 import { CustomCursor }     from './components/CustomCursor';
 import { StickyBookingCTA } from './components/StickyBookingCTA';
 import { FloatingEarlyBird } from './components/pricing/FloatingEarlyBird';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { LoadingScreen }    from './components/ui/LoadingScreen';
 import { fetchEarlyBirdAdminSetting } from './data/earlyBird';
 
@@ -74,6 +75,7 @@ export function AppContent() {
       <Footer />
       <StickyBookingCTA />
       <FloatingEarlyBird />
+      <WhatsAppWidget />
     </>
   );
 }

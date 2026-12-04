@@ -89,12 +89,12 @@ export function EarlyBirdTopBanner() {
             {/* Offer badge */}
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A] font-mono text-[10px] sm:text-[11px] font-black tracking-wider uppercase shadow-xs flex-shrink-0">
               <Zap size={12} className="fill-[#1A1A1A] stroke-[#1A1A1A]" />
-              <span>SUPER EARLY BIRD</span>
+              <span>{offerStatus.tier?.label}</span>
             </div>
 
             {/* Headline */}
             <span className="font-display font-bold text-white text-xs sm:text-sm lg:text-[15px] tracking-wide">
-              30% OFF All Packages
+              {offerStatus.tier?.percent}% OFF All Packages
             </span>
 
             {/* Divider */}
@@ -102,7 +102,7 @@ export function EarlyBirdTopBanner() {
 
             {/* Validity window */}
             <span className="font-mono text-[10px] sm:text-xs text-[#D4B87A] font-medium tracking-wide">
-              Valid 21 Nov – 12 Dec 2026
+              Valid {offerStatus.tier?.validRange}
             </span>
 
             {/* CTA Pill button */}

@@ -66,7 +66,7 @@ export function Spaces({ onCabinSelect }) {
               className="font-display font-bold text-[#1A1A1A] leading-[1.12] tracking-tight max-w-xl"
               style={{ fontSize: 'clamp(2rem, 3.4vw, 2.9rem)' }}
             >
-              Nine Cabins and Two{' '}
+              Seven Cabins and Four{' '}
               <span className="text-[#8B6914] italic">Open Spaces.</span>
             </h2>
             <p className="font-body text-[#3E2F1F] text-sm max-w-sm leading-relaxed font-normal">

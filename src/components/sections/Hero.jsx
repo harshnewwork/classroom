@@ -138,7 +138,7 @@ export function Hero() {
             <div className="p-4 sm:p-4.5 rounded-lg border border-[#3E342A] bg-[#1E1B18]/70 backdrop-blur-md shadow-md min-h-[148px] flex flex-col justify-between hover:border-[#C9A96B]/50 transition-all group">
               <div>
                 <span className="font-display font-medium italic text-[#D4B87A] text-2xl sm:text-3xl lg:text-[32px] leading-none">
-                  100–120
+                  120
                 </span>
               </div>
               <div className="mt-3">
@@ -146,7 +146,7 @@ export function Hero() {
                   SEATS IN TOTAL
                 </p>
                 <p className="font-body text-[11px] text-[#A89880] font-light mt-1 leading-snug">
-                  Cabins + Arts area + Botany
+                  Cabins + Open Seating + Art & Craft + Botany
                 </p>
               </div>
             </div>

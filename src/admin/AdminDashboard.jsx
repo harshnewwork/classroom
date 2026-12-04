@@ -8,6 +8,7 @@ import {
   isEarlyBirdAdminEnabled,
   setEarlyBirdAdminEnabled,
   fetchEarlyBirdAdminSetting,
+  getOfferDateStatus,
 } from '../data/earlyBird';
 import {
   LogOut,
@@ -29,9 +30,10 @@ export function AdminDashboard({ user, onSignOut }) {
   const [realtimeStatus, setRealtimeStatus] = useState('CONNECTING'); // 'CONNECTED', 'CONNECTING', 'ERROR'
   const [activeHistoryRoom, setActiveHistoryRoom] = useState(null);
 
-  // Early Bird Offer Control (Independent of date)
+  // Early Bird Offer Control with date-based live tier
   const [earlyBirdActive, setEarlyBirdActive] = useState(() => isEarlyBirdAdminEnabled());
   const [earlyBirdSaving, setEarlyBirdSaving] = useState(false);
+  const offerStatus = getOfferDateStatus();
 
   useEffect(() => {
     fetchEarlyBirdAdminSetting().then((val) => {
@@ -87,8 +89,8 @@ export function AdminDashboard({ user, onSignOut }) {
       setEarlyBirdActive(nextState);
       showToast(
         nextState
-          ? '✓ Early Bird 30% Offer is now LIVE and appears across the site!'
-          : '✓ Early Bird 30% Offer is now HIDDEN and disabled across the site.',
+          ? '✓ Early Bird offer is now LIVE and appears across the site!'
+          : '✓ Early Bird offer is now HIDDEN and disabled across the site.',
         'success'
       );
     } catch {
@@ -345,7 +347,7 @@ export function AdminDashboard({ user, onSignOut }) {
             <div className="flex items-center gap-2 bg-[#FAF6F0] px-3 py-1 rounded-sm border border-[#DDD0B8] shadow-xs">
               <span className="font-mono text-[11px] text-[#7A6A50] font-semibold flex items-center gap-1.5">
                 <Percent className="w-3.5 h-3.5 text-[#C9A96B]" />
-                Early Bird 30%:
+                Early Bird — {offerStatus.tier ? `${offerStatus.tier.percent}% (${offerStatus.tier.validRange})` : 'Off'}:
               </span>
               <button
                 type="button"

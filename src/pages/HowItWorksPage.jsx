@@ -29,7 +29,7 @@ const steps = [
     desc: 'Visit Mentors Studio on Golf Course Extension Road, Sector 57, Gurugram. Tour all 9 cabins, test the digital displays, and select the room that fits your style.',
     details: [
       'Inspect classroom layouts and ergonomic furniture',
-      'Test display screens, projectors and high-speed Wi-Fi',
+      'Test display screens and high-speed Wi-Fi',
       'Confirm room acoustics and air-conditioning comfort',
     ],
     image: '/images/classroom-physics.png',

@@ -1,4 +1,5 @@
 // ─── Mentors Studio Pricing Data & Configuration ─────────────────────
+import { getActiveOfferTier } from './earlyBird';
 
 export const EDUCATOR_TYPES = [
   { id: 'adult',  label: 'Adult Educators',  baseRate: 250, desc: 'Starting from ₹212.50 to ₹250 / seat / session (55 min)' },
@@ -14,9 +15,9 @@ export const PACKAGES = [
     durationLabel: '2 months',
     discount: 0,
     discountLabel: 'No discount',
-    depositPercent: 20,
-    depositRate: 0.20,
-    depositLabel: '20% refundable deposit',
+    depositPercent: 30,
+    depositRate: 0.30,
+    depositLabel: '30% refundable deposit',
     rates: {
       school: 200,
       adult: 250,
@@ -31,9 +32,9 @@ export const PACKAGES = [
     durationLabel: '3 months',
     discount: 0.05,
     discountLabel: '5% off',
-    depositPercent: 15,
-    depositRate: 0.15,
-    depositLabel: '15% refundable deposit',
+    depositPercent: 25,
+    depositRate: 0.25,
+    depositLabel: '25% refundable deposit',
     rates: {
       school: 190,
       adult: 237.50,
@@ -48,9 +49,9 @@ export const PACKAGES = [
     durationLabel: '6 months',
     discount: 0.10,
     discountLabel: '10% off',
-    depositPercent: 12.5,
-    depositRate: 0.125,
-    depositLabel: '12.5% refundable deposit',
+    depositPercent: 20,
+    depositRate: 0.20,
+    depositLabel: '20% refundable deposit',
     rates: {
       school: 180,
       adult: 225,
@@ -66,9 +67,9 @@ export const PACKAGES = [
     durationLabel: '12 months',
     discount: 0.15,
     discountLabel: '15% off',
-    depositPercent: 10,
-    depositRate: 0.10,
-    depositLabel: '10% refundable deposit + Free locker',
+    depositPercent: 15,
+    depositRate: 0.15,
+    depositLabel: '15% refundable deposit + Free locker',
     rates: {
       school: 170,
       adult: 212.50,
@@ -78,26 +79,23 @@ export const PACKAGES = [
 ];
 
 export const GST_RATE = 0.18;
-export const MIN_BILLABLE_PCT = 0.8; // 80% of cabin capacity, rounded up
-export const EARLY_BIRD_DISCOUNT_RATE = 0.30; // Flat 30% discount
+export const MIN_BILLABLE_PCT = 0.8; // 80% of cabin capacity, rounded to nearest seat
 
 /**
  * Calculate minimum billable seats for a given cabin capacity.
- * Rule: ceil(capacity × 80%)
- * Example: 6-seat cabin → ceil(4.8) = 5 seats minimum
+ * Rule: round(capacity × 80%)
+ * Examples: 4 → 3, 8 → 6, 12 → 10, 30 → 24 seats minimum
  */
 export function getMinBillable(cabinCapacity) {
-  return Math.ceil(cabinCapacity * MIN_BILLABLE_PCT);
+  return Math.round(cabinCapacity * MIN_BILLABLE_PCT);
 }
 
 /**
  * Calculate full pricing breakdown.
  *
- * Supports applying BOTH Package Discount AND Early Bird Offer (stackable):
+ * Applies the single larger discount when package and Early Bird are both selected:
  * - Package discount applies to base rate (Starter: 0%, Growth: 5%, Pro: 10%, Elite: 15%).
  * - Early Bird discount applies 30% off.
- * - When both are applied, Early Bird 30% applies on top of the package tier rate:
- *   ratePerSeat = pkg.rates[eduKey] * 0.70
  * - Package sessions, duration, and deposit rates still come from the selected package.
  */
 export function calculatePricing({
@@ -143,12 +141,10 @@ export function calculatePricing({
 
   // Rate determination:
   // 1. Package tier rate if hasPkg, else baseRate
-  const intermediateRate = hasPkg ? pkg.rates[eduKey] : baseRate;
-
-  // 2. Early Bird 30% applied if hasEB
-  const ratePerSeat = hasEB
-    ? Number((intermediateRate * (1 - EARLY_BIRD_DISCOUNT_RATE)).toFixed(2))
-    : intermediateRate;
+  const packageRate = hasPkg ? pkg.rates[eduKey] : baseRate;
+  const activeTier = getActiveOfferTier();
+  const earlyBirdRate = hasEB && activeTier ? baseRate * (1 - activeTier.rate) : baseRate;
+  const ratePerSeat = Number(Math.min(packageRate, earlyBirdRate).toFixed(2));
 
   const perSession     = seatsForBilling * ratePerSeat;
   const costPerStudent = students > 0 ? perSession / students : 0;
@@ -167,11 +163,12 @@ export function calculatePricing({
   let discountLabel = 'No discount';
   let activeDiscountType = 'none';
 
-  if (hasPkg && hasEB) {
-    activeDiscountType = 'both';
-    discountLabel = pkg.discount > 0
-      ? `${pkg.discountLabel} + 30% Early Bird (Stacked)`
-      : '30% off (Early Bird)';
+  if (hasPkg && hasEB && earlyBirdRate < packageRate) {
+    activeDiscountType = 'earlybird';
+    discountLabel = `${activeTier?.percent ?? 30}% off (Early Bird)`;
+  } else if (hasPkg && hasEB) {
+    activeDiscountType = 'package';
+    discountLabel = pkg.discountLabel;
   } else if (hasEB) {
     activeDiscountType = 'earlybird';
     discountLabel = '30% off (Early Bird)';
@@ -198,7 +195,7 @@ export function calculatePricing({
     depositPercent: pkg.depositPercent,
     depositRate:    pkg.depositRate,
     depositLabel:   pkg.depositLabel,
-    discount:       hasEB ? (hasPkg ? 1 - (ratePerSeat / baseRate) : EARLY_BIRD_DISCOUNT_RATE) : (hasPkg ? pkg.discount : 0),
+    discount:       1 - (ratePerSeat / baseRate),
     discountLabel,
     discountType:   activeDiscountType,
     hasPackageDiscount: hasPkg,

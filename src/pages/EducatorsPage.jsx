@@ -150,7 +150,7 @@ export function EducatorsPage() {
             Specialized Spaces for Your Exact Teaching Program
           </h2>
           <p className="font-body text-[#A89880] text-sm lg:text-base mt-2 max-w-3xl font-light">
-            Every subject has unique pedagogical needs — from high-lumen projectors for coding demos to sound-insulated cabins for IELTS speaking practice. Here is how our Gurugram teaching suites power each discipline:
+            Every subject has unique pedagogical needs — from bright digital screens for coding demos to sound-insulated cabins for IELTS speaking practice. Here is how our Gurugram teaching suites power each discipline:
           </p>
         </AnimatedSection>
 

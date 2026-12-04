@@ -17,6 +17,16 @@ const typeColors = {
   'Open Area': { bg: '#2A3A20', text: '#D4E8C2', anchor: 'open-area' },
 };
 
+const compareRows = [
+  ['A & B', 'Standard', 4, 3, 750, 600],
+  ['C & D', 'Standard', 8, 6, 1500, 1200],
+  ['E & F', 'Large', 12, 10, 2500, 2000],
+  ['G', 'Seminar', 30, 24, 6000, 4800],
+  ['Open Seating 1 & 2', 'Open Area', 10, 8, 2000, 1600],
+  ['Art & Craft', 'Open Area', 16, 13, 3250, 2600],
+  ['Botany', 'Open Area', 20, 16, 4000, 3200],
+];
+
 function CapacityBar({ capacity, minBillable }) {
   return (
     <div>
@@ -58,7 +68,7 @@ export function SpacesPage() {
     <div className="bg-warm-stone min-h-screen">
       <SEO
         title="Classroom Cabins for Rent (4–30 Seats) | Mentors Studio, Gurugram"
-        description="9 furnished teaching cabins from 4 to 30 seats, plus an open-air balcony and arts area. Whiteboards, AC, Wi-Fi and display tech in every room."
+        description="7 furnished teaching cabins from 4 to 30 seats, plus two open seating areas, an Art & Craft area and a Botany area. AC, high-speed Wi-Fi and digital screens in every room."
         canonicalPath="/spaces"
         breadcrumbs={[{ name: 'Spaces', path: '/spaces' }]}
       />
@@ -66,7 +76,7 @@ export function SpacesPage() {
       <PageHero
         label="Our Spaces & Cabins"
         title="Find a Space That Fits Your Teaching Needs."
-        subtitle="Nine dedicated teaching cabins from 4 to 30 seats, plus an open-air balcony and dedicated arts space. Fully furnished with climate-controlled AC, high-speed Wi-Fi, and presentation displays."
+        subtitle="Seven teaching cabins from 4 to 30 seats, plus two open seating areas, an Art & Craft area and a Botany area. Fully furnished with AC, high-speed Wi-Fi and digital screens."
         image="/images/classroom-seminar.png"
         cta={{ label: 'Book a Space', to: '/contact#enquiry-form' }}
       />
@@ -76,7 +86,7 @@ export function SpacesPage() {
       {/* Stats */}
       <div className="bg-[#1A1A1A] border-b border-[#3A3228]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[['9','Teaching cabins'],['2','Open areas'],['120','Total seats'],['4–30','Seats per cabin']].map(([v, l]) => (
+          {[['7','Teaching cabins'],['4','Open areas'],['120','Total seats'],['4–30','Seats per cabin']].map(([v, l]) => (
             <div key={l} className="text-center">
               <p className="font-display font-bold text-[#D4B87A] text-3xl italic">{v}</p>
               <p className="font-mono text-[9.5px] text-[#EADCC8] mt-1 tracking-wider uppercase font-semibold">{l}</p>
@@ -95,7 +105,7 @@ export function SpacesPage() {
             </h2>
           </div>
           <p className="font-body text-[#3E2F1F] text-base leading-relaxed font-normal mb-6">
-            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 9 private cabins and 2 open spaces, accommodating groups of 4–30 students.
+            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 7 private cabins and 4 open areas, accommodating groups of 4–30 students.
           </p>
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <Link to="/pricing" className="text-[#8B6914] hover:text-[#5C450C] font-bold inline-flex items-center gap-1.5 transition-colors">
@@ -317,24 +327,24 @@ export function SpacesPage() {
               </tr>
             </thead>
             <tbody>
-              {cabins.map(cabin => {
-                const tc = typeColors[cabin.type];
+              {compareRows.map(([name, type, capacity, minBillable, adultRate, schoolRate]) => {
+                const tc = typeColors[type];
                 return (
-                  <tr key={cabin.id} onClick={() => { setSelected(cabin); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
+                  <tr key={name} onClick={() => { setSelected(cabins.find(c => c.name === name) || cabins.find(c => c.name === name.split(' & ')[0]) || cabins[0]); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
                     className="border-b border-[#DDD0B8] hover:bg-[#F2EAE0] cursor-pointer transition-colors group last:border-0">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="w-7 h-7 rounded-xs flex items-center justify-center font-display font-bold text-xs flex-shrink-0" style={{ background: tc.bg, color: tc.text }}>
-                          {cabin.id === 'ARTS' ? 'A+' : cabin.id === 'BALCONY' ? 'B+' : cabin.id}
+                          {name.slice(0, 2)}
                         </div>
-                        <span className="font-display font-bold text-[#1A1A1A] group-hover:text-[#8B6914] transition-colors">{cabin.name}</span>
+                        <span className="font-display font-bold text-[#1A1A1A] group-hover:text-[#8B6914] transition-colors">{name}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3"><span className="font-mono text-[9.5px] text-[#5C450C] font-semibold uppercase">{cabin.type}</span></td>
-                    <td className="px-4 py-3"><span className="font-display font-bold text-[#8B6914] italic text-base">{cabin.capacity}</span></td>
-                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">{cabin.minBillable} seats</span></td>
-                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">₹{250 * cabin.minBillable}+</span></td>
-                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">₹{200 * cabin.minBillable}+</span></td>
+                    <td className="px-4 py-3"><span className="font-mono text-[9.5px] text-[#5C450C] font-semibold uppercase">{type}</span></td>
+                    <td className="px-4 py-3"><span className="font-display font-bold text-[#8B6914] italic text-base">{capacity}</span></td>
+                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">{minBillable} seats</span></td>
+                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">₹{adultRate}</span></td>
+                    <td className="px-4 py-3"><span className="font-mono text-[#1A1A1A] font-semibold">₹{schoolRate}</span></td>
                   </tr>
                 );
               })}

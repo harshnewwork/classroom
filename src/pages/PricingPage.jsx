@@ -196,11 +196,11 @@ export function PricingPage() {
             Traditional coaching room rentals in Gurugram demand fixed monthly leases between ₹35,000 and ₹75,000 regardless of student turnout. Mentors Studio replaces that liability with an educator-first variable model: you pay strictly per seat, per session, billed monthly in arrears. You collect tuition fees from your students first throughout the month, then settle your classroom invoice with zero cashflow strain.
           </p>
           <p className="font-body text-[#A89880] text-sm lg:text-base leading-relaxed font-light mb-4">
-            To reserve a dedicated room, every cabin requires a reasonable 80% minimum billable capacity (rounded up). In a 4-seat cabin, the minimum bill is 4 seats; in an 8-seat cabin, it is 7 seats; in a 10-seat cabin, it is 8 seats; in a 12-seat cabin, it is 10 seats; and in our 30-seat flagship seminar hall, it is 24 seats. If 9 students attend your 10-seat session, you pay for 9 seats; if 5 attend, you pay the 8-seat baseline. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
+            To reserve a dedicated room, every cabin requires a reasonable 80% minimum billable capacity (rounded to the nearest seat). In a 4-seat cabin, the minimum bill is 3 seats; in an 8-seat cabin, it is 6 seats; in a 12-seat cabin, it is 10 seats; in a 10-seat open seating area, it is 8 seats; and in our 30-seat flagship seminar hall, it is 24 seats. If 5 students attend your 8-seat cabin, you pay for 6 seats. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
           </p>
           <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono">
             <Link to="/spaces" className="text-[#C9A96B] hover:text-[#F7F2EA] font-semibold inline-flex items-center gap-1">
-              Explore 9 cabin layouts & capacities <ArrowRight size={12} />
+              Explore 7 cabins & 4 open areas <ArrowRight size={12} />
             </Link>
             <span className="text-[#3A3228]">·</span>
             <Link to="/faq" className="text-[#C9A96B] hover:text-[#F7F2EA] font-semibold inline-flex items-center gap-1">
@@ -248,8 +248,8 @@ export function PricingPage() {
             <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A89880] mb-5">Important pricing conditions</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { icon: '📊', title: 'Minimum 80% billing', desc: 'Even if fewer students attend, you are billed for at least 80% of cabin capacity per session, rounded up.' },
-                { icon: '💳', title: 'Refundable deposit', desc: 'All packages include a refundable security deposit (Starter 20%, Growth 15%, Pro 12.5%, Elite 10% + Free locker), returned 100% when you complete the term.' },
+                { icon: '📊', title: 'Minimum 80% billing', desc: 'Even if fewer students attend, you are billed for at least 80% of cabin capacity per session, rounded to the nearest seat.' },
+                { icon: '💳', title: 'Refundable deposit', desc: 'All packages include a refundable security deposit (Starter 30%, Growth 25%, Pro 20%, Elite 15% + Free locker), returned 100% when you complete the term.' },
                 { icon: '⏳', title: 'Session validity', desc: 'Package sessions remain valid across the allocated duration (2, 3, 6, or 12 months) for predictable scheduling.' },
                 { icon: '📅', title: 'Monthly billing', desc: 'Receive a consolidated GST invoice at the end of each month. Collect from your students first, then pay.' },
               ].map((note) => (

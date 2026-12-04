@@ -9,13 +9,13 @@ const features = [
     title: 'Ready-to-Use Classrooms',
     desc: 'Walk in and start teaching. Everything is set up, cleaned and ready.',
     image: '/images/classroom-physics.png',
-    alt: 'Technology equipped classroom on rent in Gurugram with projector and digital display',
+    alt: 'Technology equipped classroom on rent in Gurugram with digital screen',
   },
   {
     title: 'Digital Teaching Technology',
-    desc: 'In-cabin digital screens, display walls, and presentation support in every cabin.',
+    desc: 'In-cabin digital screens and presentation support in every cabin.',
     image: '/images/classroom-biology.png',
-    alt: 'Interactive classroom with digital display wall and modern teaching technology',
+    alt: 'Interactive classroom with digital screen and modern teaching technology',
   },
   {
     title: 'High-Speed Wi-Fi',

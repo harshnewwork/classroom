@@ -35,7 +35,7 @@ const fmtDec = (n) =>
 /**
  * Shared Calculator Component
  * Supports both theme="light" (for HomePage) and theme="dark" (for PricingPage).
- * Allows applying BOTH Package Discount AND Early Bird Offer (stackable discounts).
+ * Applies the larger of the Package Discount or Early Bird offer.
  */
 export function Calculator({
   theme = 'light',
@@ -124,7 +124,7 @@ export function Calculator({
       const status = getOfferDateStatus();
       if (status.active) {
         setSelectedEarlyBird(true);
-        // Ensure package discount remains checked so BOTH are applied!
+        // Keep the package selection visible; pricing applies the larger discount only.
         setSelectedPkgDiscount(true);
         setCalculatorHalo(true);
         setTimeout(() => setCalculatorHalo(false), 2400);
@@ -202,11 +202,9 @@ export function Calculator({
 
     let discountSummary;
     if (appliedPkgDiscount && appliedEarlyBird) {
-      discountSummary = currentPkg.discount > 0
-        ? `Stacked: ${result.label} tier (${currentPkg.discountLabel}) + Early Bird (30% off)`
-        : `Early Bird Offer (30% off)`;
+      discountSummary = result.discountLabel;
     } else if (appliedEarlyBird) {
-      discountSummary = `Early Bird Offer (30% off)`;
+      discountSummary = result.discountLabel;
     } else if (appliedPkgDiscount) {
       discountSummary = `${result.label} tier (${result.discountLabel})`;
     } else {
@@ -448,7 +446,7 @@ export function Calculator({
               )}
             </div>
 
-            {/* ─── 1. "APPLY A DISCOUNT" SECTION (STACKABLE DISCOUNTS) ─── */}
+            {/* ─── 1. "APPLY A DISCOUNT" SECTION ─── */}
             <div className={`pt-4 sm:pt-5 mt-1 sm:mt-2 border-t ${cardBorder} w-full min-w-0`}>
               <div className="flex items-center justify-between gap-1.5 flex-wrap mb-2.5 sm:mb-3">
                 <div className="flex items-center gap-1.5 min-w-0">
@@ -477,12 +475,12 @@ export function Calculator({
                 )}
               </div>
 
-              {/* Stackable Banner Notice */}
+              {/* Discount guidance */}
               <div className={`p-2 mb-2.5 rounded-xs border text-[10px] sm:text-[10.5px] font-mono flex items-center gap-1.5 w-full min-w-0 ${
                 isDark ? 'bg-[#2E2319] border-[#C9A96B]/30 text-[#D4B87A]' : 'bg-[#FFF9EE] border-[#C9A96B]/60 text-[#8B6914]'
               }`}>
                 <Sparkles size={12} className="flex-shrink-0" />
-                <span className="leading-snug">You can apply <strong>both</strong> Package Tier + Early Bird together!</span>
+                <span className="leading-snug">Early Bird replaces the package discount when it saves more.</span>
               </div>
 
               <div className="flex flex-col gap-2 w-full min-w-0">
@@ -561,7 +559,7 @@ export function Calculator({
                           Early Bird Offer
                         </span>
                         <span className="font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A] shadow-xs">
-                          30% OFF
+                          {offerStatus.tier?.percent}% OFF
                         </span>
                       </div>
 
@@ -588,9 +586,9 @@ export function Calculator({
                     {offerStatus.active && (
                       <div className="mt-2 flex items-center gap-1.5 sm:gap-2 w-full min-w-0">
                         <div className="relative flex-1 min-w-0">
-                          <input
+                            <input
                             type="text"
-                            placeholder="Promo (EARLYBIRD30)"
+                            placeholder={`Promo (${offerStatus.tier?.promoCode || 'EARLYBIRD'})`}
                             value={promoCodeInput}
                             onChange={(e) => setPromoCodeInput(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
@@ -796,7 +794,7 @@ export function Calculator({
                   </span>
                 </div>
 
-                {/* 2. Rate per seat (with dynamic stacked discount badge) */}
+                {/* 2. Rate per seat */}
                 <div className={`flex items-start justify-between gap-3 sm:gap-4 px-3 sm:px-4 py-2 sm:py-2.5 border-b ${cardBorder}`}>
                   <div>
                     <span className={`font-body text-xs sm:text-sm ${textBody}`}>
@@ -806,11 +804,11 @@ export function Calculator({
                     <div className="mt-0.5">
                       {appliedPkgDiscount && appliedEarlyBird ? (
                         <span className="inline-flex items-center gap-1 font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-[#C9A96B]/25 text-[#8B6914] dark:text-[#D4B87A] border border-[#C9A96B]/50 animate-pulse leading-tight">
-                          🎉 {currentPkg.label} {currentPkg.discount > 0 ? `(${currentPkg.discountLabel}) ` : ''}+ Early Bird (30% off)
+                          🎉 {result.discountLabel}
                         </span>
                       ) : appliedEarlyBird ? (
                         <span className="inline-flex items-center gap-1 font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-[#C9A96B]/25 text-[#8B6914] dark:text-[#D4B87A] border border-[#C9A96B]/50 animate-pulse leading-tight">
-                          🎉 Early Bird Applied — 30% OFF
+                          🎉 {result.discountLabel}
                         </span>
                       ) : appliedPkgDiscount ? (
                         <p className={`font-mono text-[9.5px] sm:text-[10px] ${textSub} font-medium`}>

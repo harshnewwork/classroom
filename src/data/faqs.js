@@ -19,7 +19,7 @@ export const FAQS = [
     id: 'deposit',
     category: 'Pricing & Billing',
     question: 'Is there a deposit to start teaching?',
-    answer: 'Every package includes a clear, refundable security deposit (Starter: 20%, Growth: 15%, Pro: 12.5%, Elite: 10% + Free locker), which is 100% refundable upon completing your package term. Sessions are billed monthly after you teach.',
+    answer: 'Every package includes a clear, refundable security deposit (Starter: 30%, Growth: 25%, Pro: 20%, Elite: 15% + Free locker), which is 100% refundable upon completing your package term. Sessions are billed monthly after you teach.',
   },
   {
     id: 'booking-options',
@@ -30,8 +30,8 @@ export const FAQS = [
   {
     id: 'inclusions',
     category: 'Facilities & Tech',
-    question: "What's included in the rent — do I need to bring my own AC, Wi-Fi, or projector?",
-    answer: 'Everything is fully included with no separate utility bills or setup fees. Every classroom cabin comes furnished with climate-controlled AC, high-speed broadband Wi-Fi, digital displays (TV or HDMI projector), whiteboards with markers, in-cabin laptops for presentations, daily housekeeping, CCTV in common corridors, and an on-site manager and IT technician to handle equipment.',
+    question: "What's included in the rent — do I need to bring my own AC, Wi-Fi, or digital screen?",
+    answer: 'Everything is fully included with no separate utility bills or setup fees. Every classroom cabin comes furnished with climate-controlled AC, high-speed broadband Wi-Fi, digital screens, whiteboards with markers, in-cabin laptops for presentations, daily housekeeping, CCTV in common corridors, and an on-site manager and IT technician to handle equipment.',
   },
   {
     id: 'location-directions',
@@ -55,7 +55,7 @@ export const FAQS = [
     id: 'min-billing-calculation',
     category: 'Pricing & Billing',
     question: 'How is billing calculated if fewer students show up than expected (minimum billable seats)?',
-    answer: 'To reserve a dedicated cabin exclusively for your batch, each room requires a minimum billable seat threshold set at 80% of capacity, rounded up (for example, 4 seats in a 4-seat cabin, 7 seats in an 8-seat cabin, 8 seats in a 10-seat cabin, 10 seats in a 12-seat cabin, or 24 seats in a 30-seat seminar room). If fewer students attend on a given day, you are billed only for that minimum; when attendance exceeds the minimum, you pay only for the exact seats occupied.',
+    answer: 'To reserve a dedicated cabin exclusively for your batch, each room requires a minimum billable seat threshold set at 80% of capacity, rounded to the nearest seat (for example, 3 seats in a 4-seat cabin, 6 seats in an 8-seat cabin, 8 seats in a 10-seat open area, 10 seats in a 12-seat cabin, or 24 seats in a 30-seat seminar room). If fewer students attend on a given day, you are billed only for that minimum; when attendance exceeds the minimum, you pay only for the exact seats occupied.',
   },
   {
     id: 'parking',
@@ -73,7 +73,7 @@ export const FAQS = [
     id: 'scale-cabin-size',
     category: 'Booking & Commitment',
     question: 'What happens if I need a larger or smaller cabin later?',
-    answer: 'Flexibility is a cornerstone of Mentors Studio. As your batch expands or contracts, you can request an upgrade or change of cabin size through the on-site manager. With 9 distinct cabins ranging from 4 to 30 seats plus two open-format creative areas, you can seamlessly transition between room capacities as your student enrollment grows.',
+    answer: 'Flexibility is a cornerstone of Mentors Studio. As your batch expands or contracts, you can request an upgrade or change of cabin size through the on-site manager. With 7 distinct cabins ranging from 4 to 30 seats plus four open-format areas, you can seamlessly transition between room capacities as your student enrollment grows.',
   },
   {
     id: 'sunday-classes',

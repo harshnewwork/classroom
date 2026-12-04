@@ -10,7 +10,7 @@ const STORAGE_KEY = 'ms_early_bird_hidden_until';
 /**
  * Floating Early Bird Action Button / Banner
  * Matches the "SUPER EARLY BIRD OFFER — 30% OFF" creative.
- * Persists across the site while the offer is live (21 Nov – 12 Dec 2026).
+ * Persists across the site while the current date-tier offer is live.
  * Auto-hides outside the campaign window.
  * Temporarily snoozes for 1 minute when clicked or dismissed with 'X'.
  */
@@ -202,13 +202,13 @@ export function FloatingEarlyBird() {
                     Limited Time
                   </span>
                   <span className="font-mono text-[9px] text-[#A89880]">
-                    21 Nov – 12 Dec 2026
+                    {offerStatus.tier?.validRange}
                   </span>
                 </div>
 
                 <h4 className="font-display font-bold text-white text-sm sm:text-base leading-tight mt-1 flex items-center gap-1.5">
-                  <span>SUPER EARLY BIRD</span>
-                  <span className="text-[#D4B87A] italic">30% OFF</span>
+                  <span>{offerStatus.tier?.label}</span>
+                  <span className="text-[#D4B87A] italic">{offerStatus.tier?.percent}% OFF</span>
                 </h4>
 
                 <p className="font-mono text-[10px] text-[#DDD0B8] mt-0.5 flex items-center gap-1 group-hover:text-white transition-colors">

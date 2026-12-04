@@ -18,7 +18,7 @@ const facilitiesDetailed = [
     details: [
       'Ergonomic seating designed for extended classroom learning',
       'Desks configured for clear sightlines to the board and screen',
-      'Whiteboards, magnetic display walls, and pin-up walls in every cabin',
+      'Whiteboards and pin-up walls in every cabin',
       'Climate-controlled split air conditioning throughout the year',
       'Cleaned, wiped, and reset between every teaching day',
     ],
@@ -30,7 +30,7 @@ const facilitiesDetailed = [
     title: 'In-Cabin Digital Screen',
     summary: 'High-definition digital display screen with dedicated presentation laptop.',
     details: [
-      'Dedicated digital screen or projector pre-connected to an in-cabin presentation laptop',
+      'Dedicated digital screen pre-connected to an in-cabin presentation laptop',
       'Plug-and-play HDMI and wireless screencasting for slides, live coding, and video playback',
       'Pre-configured and ready before your class begins — nothing heavy to carry',
       'Seamlessly connect your own MacBook/Windows laptop via provided high-speed HDMI',
@@ -158,7 +158,7 @@ export function FacilitiesPage() {
     <div className="bg-warm-stone min-h-screen">
       <SEO
         title="Classroom Facilities & Amenities | AC, Wi-Fi, AV, CCTV — Mentors Studio"
-        description="Every classroom includes AC, high-speed Wi-Fi, TV/projector connectivity, daily housekeeping, CCTV and an on-site manager — no separate setup or bills."
+        description="Every classroom includes AC, high-speed Wi-Fi, digital screen connectivity, daily housekeeping, CCTV and an on-site manager — no separate setup or bills."
         canonicalPath="/facilities"
         breadcrumbs={[{ name: 'Facilities', path: '/facilities' }]}
       />

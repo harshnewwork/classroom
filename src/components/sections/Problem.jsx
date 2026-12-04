@@ -27,7 +27,7 @@ const challenges = [
     icon: Monitor,
     text: 'Installing digital boards and displays',
     image: '/images/classroom-physics.png',
-    alt: 'Technology-equipped classroom with digital display wall and ceiling projector',
+    alt: 'Technology-equipped classroom with digital screen',
   },
   {
     icon: Wifi,
