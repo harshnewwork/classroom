@@ -32,7 +32,7 @@ const steps = [
       'Test display screens and high-speed Wi-Fi',
       'Confirm room acoustics and air-conditioning comfort',
     ],
-    image: '/images/classroom-screen-04.jpg',
+    image: '/images/studio-classroom-02.png',
     color: '#8B6914',
   },
   {
@@ -58,7 +58,7 @@ const steps = [
       'Collect your student tuition fees first during the month',
       'Transparent monthly billing with volume package savings',
     ],
-    image: '/images/classroom-screen-05.jpg',
+    image: '/images/studio-classroom-06.png',
     color: '#8B6914',
   },
 ];

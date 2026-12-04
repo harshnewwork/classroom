@@ -151,7 +151,7 @@ export function PricingPage() {
         label="Pricing & Packages"
         title="Simple, Transparent Classroom Rental Pricing"
         subtitle="Pay per seat, per session. Choose a commitment package that matches your teaching schedule and unlock volume discounts up to 15%. Billed monthly in arrears after you teach — never upfront lock-in."
-        image="/images/classroom-screen-06.jpg"
+        image="/images/studio-classroom-08.png"
         cta={{ label: 'Calculate Your Batch Cost', to: '#calculator' }}
       />
 

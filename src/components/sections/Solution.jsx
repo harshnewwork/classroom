@@ -8,19 +8,19 @@ const features = [
   {
     title: 'Ready-to-Use Classrooms',
     desc: 'Walk in and start teaching. Everything is set up, cleaned and ready.',
-    image: '/images/classroom-screen-12.jpg',
+    image: '/images/studio-classroom-02.png',
     alt: 'Technology equipped classroom on rent in Gurugram with digital screen',
   },
   {
     title: 'Digital Teaching Technology',
     desc: 'In-cabin digital screens and presentation support in every cabin.',
-    image: '/images/classroom-screen-01.jpg',
+    image: '/images/studio-classroom-05.png',
     alt: 'Interactive classroom with digital screen and modern teaching technology',
   },
   {
     title: 'High-Speed Wi-Fi',
     desc: 'Reliable, fast internet included. No bills, no setup.',
-    image: '/images/classroom-screen-02.jpg',
+    image: '/images/studio-classroom-08.png',
     alt: 'Seminar teaching space with high-speed internet and uninterrupted connectivity',
   },
   {
@@ -38,7 +38,7 @@ const features = [
   {
     title: 'Professional Infrastructure',
     desc: 'Air conditioning, 100% generator power backup, CCTV, and daily housekeeping.',
-    image: '/images/classroom-screen-03.jpg',
+    image: '/images/studio-classroom-06.png',
     alt: 'Professional air-conditioned classroom cabin with standard furnished infrastructure',
   },
   {
@@ -170,8 +170,8 @@ export function Solution() {
         <AnimatedSection>
           <div className="grid grid-cols-3 gap-4">
             {[
-              { src: '/images/classroom-screen-04.jpg', alt: 'Spacious seminar hall with wall-mounted digital screen in Sector 57 Gurugram' },
-              { src: '/images/classroom-screen-05.jpg', alt: 'Furnished tuition and coaching classroom with interactive digital display' },
+              { src: '/images/studio-classroom-08.png', alt: 'Spacious seminar hall with wall-mounted digital screen in Sector 57 Gurugram' },
+              { src: '/images/studio-classroom-05.png', alt: 'Furnished tuition and coaching classroom with interactive digital display' },
               { src: '/images/classroom-music.png', alt: 'Dedicated Arts and Crafts teaching workshop room with creative supplies' },
             ].map((img, i) => (
               <div key={i} className="overflow-hidden rounded-sm aspect-[4/3]">
