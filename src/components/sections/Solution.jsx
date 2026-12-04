@@ -172,7 +172,7 @@ export function Solution() {
             {[
               { src: '/images/studio-classroom-08.png', alt: 'Spacious seminar hall with wall-mounted digital screen in Sector 57 Gurugram' },
               { src: '/images/studio-classroom-05.png', alt: 'Furnished tuition and coaching classroom with interactive digital display' },
-              { src: '/images/classroom-music.png', alt: 'Dedicated Arts and Crafts teaching workshop room with creative supplies' },
+              { src: '/images/studio-classroom-01.png', alt: 'Music teaching room with instruments and classroom seating' },
             ].map((img, i) => (
               <div key={i} className="overflow-hidden rounded-sm aspect-[4/3]">
                 <img
