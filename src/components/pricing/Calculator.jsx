@@ -454,7 +454,7 @@ export function Calculator({
 
                 {appliedEarlyBird ? (
                   <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A96B] text-[#1A1A1A] animate-pulse flex-shrink-0">
-                    30% Early Bird
+                    {offerStatus.tier?.percent}% Early Bird
                   </span>
                 ) : appliedPkgDiscount ? (
                   <span className={`font-mono text-[9px] sm:text-[10px] font-medium ${textSub} flex-shrink-0`}>
@@ -518,7 +518,7 @@ export function Calculator({
                   </div>
                 </label>
 
-                {/* Checkbox 2: Early Bird Offer (30% off) */}
+                {/* Checkbox 2: Early Bird Offer */}
                 <label
                   onClick={() => {
                     if (offerStatus.active) { setSelectedEarlyBird((v) => { const next = !v; if (next) setSelectedPkgDiscount(false); return next; }); }
@@ -595,7 +595,7 @@ export function Calculator({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setPromoCodeInput('EARLYBIRD30');
+                            setPromoCodeInput(offerStatus.tier?.promoCode || 'EARLYBIRD');
                             setSelectedEarlyBird(true);
                             setSelectedPkgDiscount(false);
                           }}
@@ -632,7 +632,7 @@ export function Calculator({
                     isDark ? 'text-[#D4B87A]' : 'text-[#8B6914]'
                   }`}>
                     {selectedEarlyBird ? (
-                      `Save ₹${Math.round(previewCalculation.savingsVsBase).toLocaleString('en-IN')} (30% off)`
+                      `Save ₹${Math.round(previewCalculation.savingsVsBase).toLocaleString('en-IN')} (${offerStatus.tier?.percent}% off)`
                     ) : selectedPkgDiscount ? (
                       previewCalculation.savingsVsBase > 0 ? (
                         `Save ₹${Math.round(previewCalculation.savingsVsBase).toLocaleString('en-IN')}`
@@ -741,7 +741,7 @@ export function Calculator({
 
             {appliedEarlyBird ? (
               <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A] shadow-xs flex-shrink-0">
-                30% Early Bird
+                {offerStatus.tier?.percent}% Early Bird
               </span>
             ) : appliedPkgDiscount && currentPkg.discount > 0 ? (
               <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-xs bg-[#EADCC8] text-[#3E2F1F] shadow-xs flex-shrink-0">
@@ -902,7 +902,7 @@ export function Calculator({
                       </p>
                       {appliedEarlyBird ? (
                         <span className="font-mono text-[8.5px] sm:text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A]">
-                          30% Off
+                          {offerStatus.tier?.percent}% Off
                         </span>
                       ) : null}
                     </div>
