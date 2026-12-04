@@ -256,7 +256,7 @@ export function AdminDashboard({ user, onSignOut }) {
 
       {/* Top Bar Header */}
       <header className="sticky top-0 z-40 bg-[#F7F2EA]/95 backdrop-blur-md border-b border-[#DDD0B8] shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 sm:py-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
           
           <div className="flex items-center gap-3">
             <NavLogo />
@@ -266,7 +266,7 @@ export function AdminDashboard({ user, onSignOut }) {
           </div>
 
           {/* User info & Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-3">
             
             {/* Realtime status badge */}
             <div
@@ -330,8 +330,8 @@ export function AdminDashboard({ user, onSignOut }) {
 
       {/* Navigation Sub-header / Tabs */}
       <div className="bg-[#EDE6D8]/50 border-b border-[#DDD0B8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-1 sm:gap-2 -mb-px">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+          <div className="flex items-center gap-1 sm:gap-2 -mb-px overflow-x-auto">
             <button
               onClick={() => setActiveTab('rooms')}
               className={`py-3 px-3 sm:px-4 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
@@ -370,9 +370,9 @@ export function AdminDashboard({ user, onSignOut }) {
           </div>
 
           {/* Right: Early Bird Offer Control Toggle */}
-          <div className="flex items-center gap-3 py-1.5 flex-wrap sm:flex-nowrap">
-            <div className="flex items-center gap-2 bg-[#FAF6F0] px-3 py-1 rounded-sm border border-[#DDD0B8] shadow-xs">
-              <span className="font-mono text-[11px] text-[#7A6A50] font-semibold flex items-center gap-1.5">
+          <div className="flex items-center gap-2 sm:gap-3 py-1.5">
+            <div className="w-full md:w-auto flex flex-wrap items-center justify-between gap-2 bg-[#FAF6F0] px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-sm border border-[#DDD0B8] shadow-xs">
+              <span className="font-mono text-[10px] sm:text-[11px] text-[#7A6A50] font-semibold flex items-center gap-1.5 min-w-0">
                 <Percent className="w-3.5 h-3.5 text-[#C9A96B]" />
                 {offerStatus.tier ? `${offerStatus.tier.label} — ${offerStatus.tier.percent}% (${offerStatus.tier.validRange})` : 'Early Bird — Off'}:
               </span>
@@ -428,7 +428,7 @@ export function AdminDashboard({ user, onSignOut }) {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
         {activeTab === 'enquiries' ? (
           <AdminEnquiries
             rooms={rooms}

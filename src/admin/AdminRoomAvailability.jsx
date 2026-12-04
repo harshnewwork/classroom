@@ -577,10 +577,10 @@ export function AdminRoomAvailability({
       <div className="bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm p-3 sm:p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         
         {/* Filter Tabs */}
-        <div className="flex items-center bg-[#FAF6F0] p-1 rounded-sm border border-[#DDD0B8] text-xs">
+        <div className="flex flex-wrap w-full sm:w-auto items-center bg-[#FAF6F0] p-1 rounded-sm border border-[#DDD0B8] text-[10px] sm:text-xs">
           <button
             onClick={() => setFilter('ALL')}
-            className={`px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
               filter === 'ALL'
                 ? 'bg-[#C9A96B] text-[#1A1A1A] font-bold shadow-xs'
                 : 'text-[#7A6A50] hover:text-[#1A1A1A]'
@@ -590,7 +590,7 @@ export function AdminRoomAvailability({
           </button>
           <button
             onClick={() => setFilter('OCCUPIED')}
-            className={`px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
               filter === 'OCCUPIED'
                 ? 'bg-[#9B3329] text-white font-bold shadow-xs'
                 : 'text-[#7A6A50] hover:text-[#1A1A1A]'
@@ -600,7 +600,7 @@ export function AdminRoomAvailability({
           </button>
           <button
             onClick={() => setFilter('AVAILABLE')}
-            className={`px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-sm font-mono font-medium transition-colors cursor-pointer ${
               filter === 'AVAILABLE'
                 ? 'bg-[#2A3A20] text-[#D4E8C2] font-bold shadow-xs'
                 : 'text-[#7A6A50] hover:text-[#1A1A1A]'
@@ -632,7 +632,7 @@ export function AdminRoomAvailability({
       </div>
 
       {/* Main Room × Slot Matrix Grid */}
-      <div className="bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm shadow-2xs overflow-hidden">
+      <div className="hidden lg:block bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm shadow-2xs overflow-hidden">
         
         {/* Table scroll wrapper */}
         <div className="overflow-x-auto">
@@ -862,6 +862,69 @@ export function AdminRoomAvailability({
             Uniqueness enforced on (Room + Date + Slot) • Realtime sync across sessions
           </div>
         </div>
+      </div>
+
+      {/* Mobile room cards with touch-sized slot controls */}
+      <div className="lg:hidden space-y-3">
+        {filteredRooms.length === 0 ? (
+          <div className="bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm p-8 text-center text-[#7A6A50]">
+            <Building className="w-8 h-8 mx-auto text-[#A89880] mb-2" />
+            <p className="text-sm font-display font-medium text-[#1A1A1A]">No rooms match your filter</p>
+            <p className="font-mono text-xs mt-1">Try another search or filter.</p>
+          </div>
+        ) : filteredRooms.map((room) => {
+          const roomBookedCount = TIME_SLOTS.filter((slot) => bookingMap.has(`${room.id}_${slot.id}`)).length;
+          return (
+            <section key={room.id} className="bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm shadow-2xs overflow-hidden">
+              <header className="flex items-center justify-between gap-3 p-3 bg-[#FAF6F0] border-b border-[#DDD0B8]">
+                <div className="min-w-0">
+                  <h3 className="font-display font-bold text-sm text-[#1A1A1A] truncate">{room.name}</h3>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#7A6A50]">{room.type} · {room.capacity} seats</p>
+                </div>
+                <span className={`shrink-0 text-[10px] font-mono px-2 py-1 rounded-sm font-semibold border ${
+                  roomBookedCount === 0 ? 'bg-[#E8F2E4] text-[#2A3A20] border-[#A6CFA0]' : roomBookedCount === TIME_SLOTS.length ? 'bg-[#FFF1F0] text-[#9B3329] border-[#F8D7D4]' : 'bg-[#FBF0DA] text-[#5A4A2A] border-[#DDD0B8]'
+                }`}>
+                  {roomBookedCount === 0 ? 'Free' : `${roomBookedCount}/${TIME_SLOTS.length} booked`}
+                </span>
+              </header>
+              {[['Morning', MORNING_SLOTS], ['Evening', EVENING_SLOTS]].map(([period, slots]) => (
+                <div key={period} className="p-3 border-b last:border-b-0 border-[#DDD0B8]">
+                  <h4 className="mb-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A6A50]">{period} sessions</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {slots.map((slot) => {
+                      const booking = bookingMap.get(`${room.id}_${slot.id}`);
+                      const isBooked = Boolean(booking);
+                      const isHighlighted = highlightCell?.roomId === room.id && highlightCell?.slotId === slot.id;
+                      return (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          onClick={() => {
+                            if (isBooked) {
+                              setSlotDetailsModalData({ room, slot, booking });
+                              setEditNoteDraft(booking.note || '');
+                              setIsEditingNote(false);
+                            } else {
+                              setBookingModalData({ room, slot });
+                              setBookingNoteDraft('');
+                            }
+                          }}
+                          aria-label={isBooked ? `${room.name}, session ${slot.sessionNum}, booked${booking.note ? `: ${booking.note}` : ''}` : `Book ${room.name}, session ${slot.sessionNum}, ${slot.startTime} to ${slot.endTime}`}
+                          className={`min-h-[58px] p-2 rounded-sm border text-left flex flex-col justify-center transition-colors cursor-pointer ${
+                            isHighlighted ? 'ring-2 ring-[#C9A96B] bg-[#FBF0DA] border-[#C9A96B]' : isBooked ? 'bg-[#FFF1F0] border-[#F8D7D4] text-[#9B3329]' : 'bg-white border-[#DDD0B8] text-[#1A1A1A] hover:bg-[#EADCC8]/60'
+                          }`}
+                        >
+                          <span className="font-mono text-[10px] font-bold">S{slot.sessionNum} · {slot.startTime}–{slot.endTime}</span>
+                          <span className={`mt-1 text-xs ${isBooked ? 'font-semibold' : 'text-[#7A6A50]'}`}>{isBooked ? `Booked${booking.note ? ` · ${booking.note}` : ''}` : 'Available · Tap to book'}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </section>
+          );
+        })}
       </div>
 
       {/* MODAL 1: Book Available Slot */}
