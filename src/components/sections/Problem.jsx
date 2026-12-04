@@ -8,7 +8,7 @@ const challenges = [
   {
     icon: MapPin,
     text: 'Finding the right location',
-    image: '/images/classroom-standard.png',
+    image: '/images/classroom-screen-08.jpg',
     alt: 'Air-conditioned furnished teaching cabin for rent in Gurugram with whiteboard and student desks',
   },
   {
@@ -20,19 +20,19 @@ const challenges = [
   {
     icon: Package,
     text: 'Setting up classrooms and furniture',
-    image: '/images/classroom-seminar.png',
+    image: '/images/classroom-screen-09.jpg',
     alt: 'Spacious 24-seat classroom setup with ergonomic student desks and classroom furniture',
   },
   {
     icon: Monitor,
     text: 'Installing digital boards and displays',
-    image: '/images/classroom-physics.png',
+    image: '/images/classroom-screen-10.jpg',
     alt: 'Technology-equipped classroom with digital screen',
   },
   {
     icon: Wifi,
     text: 'Managing utilities and Wi-Fi',
-    image: '/images/classroom-biology.png',
+    image: '/images/classroom-screen-11.jpg',
     alt: 'Modern interactive classroom with high-speed internet and uninterrupted power backup',
   },
   {

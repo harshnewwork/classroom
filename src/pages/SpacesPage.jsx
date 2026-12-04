@@ -77,7 +77,7 @@ export function SpacesPage() {
         label="Our Spaces & Cabins"
         title="Find a Space That Fits Your Teaching Needs."
         subtitle="Seven teaching cabins from 4 to 30 seats, plus two open seating areas, an Art & Craft area and a Botany area. Fully furnished with AC, high-speed Wi-Fi and digital screens."
-        image="/images/classroom-seminar.png"
+        image="/images/classroom-screen-07.jpg"
         cta={{ label: 'Book a Space', to: '/contact#enquiry-form' }}
       />
 

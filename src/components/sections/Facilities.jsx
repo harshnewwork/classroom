@@ -17,19 +17,19 @@ const facilities = [
     icon: Sofa,
     title: 'Furnished Classrooms',
     desc: 'Ready-to-use, air-conditioned teaching cabins with ergonomic seating and magnetic whiteboards.',
-    image: '/images/classroom-standard.png',
+    image: '/images/classroom-screen-10.jpg',
   },
   {
     icon: Monitor,
     title: 'Free Digital Screen in Every Cabin',
     desc: 'High-definition digital display screen and presentation laptop available in every room.',
-    image: '/images/classroom-physics.png',
+    image: '/images/classroom-screen-11.jpg',
   },
   {
     icon: Wifi,
     title: 'Electricity, Wi-Fi & Housekeeping',
     desc: 'Dual-band high-speed internet, 100% generator power backup, and fresh room resets between sessions.',
-    image: '/images/classroom-seminar.png',
+    image: '/images/classroom-screen-12.jpg',
     highlight: true,
   },
   {

@@ -22,7 +22,7 @@ const facilitiesDetailed = [
       'Climate-controlled split air conditioning throughout the year',
       'Cleaned, wiped, and reset between every teaching day',
     ],
-    image: '/images/classroom-standard.png',
+    image: '/images/classroom-screen-10.jpg',
     highlight: false,
   },
   {
@@ -36,7 +36,7 @@ const facilitiesDetailed = [
       'Seamlessly connect your own MacBook/Windows laptop via provided high-speed HDMI',
       'On-site IT technician on standby to assist with setup, display tuning, and audio',
     ],
-    image: '/images/classroom-physics.png',
+    image: '/images/classroom-screen-11.jpg',
     highlight: false,
   },
   {
@@ -50,7 +50,7 @@ const facilitiesDetailed = [
       'No bandwidth throttling or session data caps',
       'Secondary failover line ensures zero downtime during live classes',
     ],
-    image: '/images/classroom-seminar.png',
+    image: '/images/classroom-screen-12.jpg',
     highlight: true,
   },
   {
@@ -78,7 +78,7 @@ const facilitiesDetailed = [
       'Performs preventive maintenance on all in-cabin AV equipment',
       'Immediate in-person response — no waiting for outside help',
     ],
-    image: '/images/classroom-physics.png',
+    image: '/images/classroom-screen-03.jpg',
     highlight: false,
   },
   {
@@ -106,7 +106,7 @@ const facilitiesDetailed = [
       'Waste bins cleared and air filters regularly inspected',
       'Deep scheduled cleaning for all floor tiles and upholstery',
     ],
-    image: '/images/classroom-standard.png',
+    image: '/images/classroom-screen-01.jpg',
     highlight: false,
   },
   {

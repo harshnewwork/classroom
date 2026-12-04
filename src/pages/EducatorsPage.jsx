@@ -117,7 +117,7 @@ export function EducatorsPage() {
         label="For Educators & Coaches"
         title="Built for Every Kind of Educator"
         subtitle="Mentors Studio is purpose-built for independent tutors, test-prep coaches, corporate trainers, and subject teachers who value a professional academic environment on Golf Course Extension Road, Sector 57, Gurugram — without the operational overhead of running a personal center."
-        image="/images/classroom-standard.png"
+        image="/images/classroom-screen-02.jpg"
         cta={{ label: 'Book Your Teaching Space', to: '#booking' }}
       />
 

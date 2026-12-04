@@ -374,7 +374,7 @@ export function AdminDashboard({ user, onSignOut }) {
             <div className="flex items-center gap-2 bg-[#FAF6F0] px-3 py-1 rounded-sm border border-[#DDD0B8] shadow-xs">
               <span className="font-mono text-[11px] text-[#7A6A50] font-semibold flex items-center gap-1.5">
                 <Percent className="w-3.5 h-3.5 text-[#C9A96B]" />
-                Early Bird — {offerStatus.tier ? `${offerStatus.tier.percent}% (${offerStatus.tier.validRange})` : 'Off'}:
+                {offerStatus.tier ? `${offerStatus.tier.label} — ${offerStatus.tier.percent}% (${offerStatus.tier.validRange})` : 'Early Bird — Off'}:
               </span>
               <button
                 type="button"
