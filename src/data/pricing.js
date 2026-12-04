@@ -1,5 +1,5 @@
 // ─── Mentors Studio Pricing Data & Configuration ─────────────────────
-import { getActiveOfferTier } from './earlyBird';
+import { getOfferDateStatus } from './earlyBird';
 
 export const EDUCATOR_TYPES = [
   { id: 'adult',  label: 'Adult Educators',  baseRate: 250, desc: 'Starting from ₹212.50 to ₹250 / seat / session (55 min)' },
@@ -142,7 +142,7 @@ export function calculatePricing({
   // Rate determination:
   // 1. Package tier rate if hasPkg, else baseRate
   const packageRate = hasPkg ? pkg.rates[eduKey] : baseRate;
-  const activeTier = getActiveOfferTier();
+  const activeTier = getOfferDateStatus().tier;
   const earlyBirdRate = hasEB && activeTier ? baseRate * (1 - activeTier.rate) : baseRate;
   const ratePerSeat = Number(Math.min(packageRate, earlyBirdRate).toFixed(2));
 

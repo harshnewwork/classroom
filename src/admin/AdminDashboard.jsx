@@ -9,6 +9,8 @@ import {
   setEarlyBirdAdminEnabled,
   fetchEarlyBirdAdminSetting,
   getOfferDateStatus,
+  isEarlyBirdPreviewEnabled,
+  setEarlyBirdPreviewEnabled,
 } from '../data/earlyBird';
 import {
   LogOut,
@@ -33,6 +35,7 @@ export function AdminDashboard({ user, onSignOut }) {
   // Early Bird Offer Control with date-based live tier
   const [earlyBirdActive, setEarlyBirdActive] = useState(() => isEarlyBirdAdminEnabled());
   const [earlyBirdSaving, setEarlyBirdSaving] = useState(false);
+  const [earlyBirdPreview, setEarlyBirdPreview] = useState(() => isEarlyBirdPreviewEnabled());
   const offerStatus = getOfferDateStatus();
 
   useEffect(() => {
@@ -82,6 +85,13 @@ export function AdminDashboard({ user, onSignOut }) {
   }, []);
 
   const handleToggleEarlyBird = async () => {
+    if (!offerStatus.tier && earlyBirdActive) {
+      const nextPreview = !earlyBirdPreview;
+      setEarlyBirdPreviewEnabled(nextPreview);
+      setEarlyBirdPreview(nextPreview);
+      showToast(nextPreview ? '✓ Early Bird preview is now visible across the site.' : '✓ Early Bird preview is now hidden.', 'success');
+      return;
+    }
     const nextState = !earlyBirdActive;
     setEarlyBirdSaving(true);
     try {
@@ -354,22 +364,26 @@ export function AdminDashboard({ user, onSignOut }) {
                 onClick={handleToggleEarlyBird}
                 disabled={earlyBirdSaving}
                 title={
-                  earlyBirdActive
+                  earlyBirdPreview
+                    ? 'Click to hide the temporary Early Bird preview'
+                    : earlyBirdActive && !offerStatus.tier
+                    ? 'Click to show a temporary Early Bird preview'
+                    : earlyBirdActive
                     ? 'Click to Hide / Disable Early Bird offer across the site'
                     : 'Click to Show / Enable Early Bird offer across the site'
                 }
                 className={`px-3 py-1 rounded-xs text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs disabled:opacity-50 ${
-                  earlyBirdActive
+                  earlyBirdActive && (offerStatus.tier || earlyBirdPreview)
                     ? 'bg-[#2E7D32] hover:bg-[#256828] text-white'
                     : 'bg-[#8C1D18] hover:bg-[#721713] text-white'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    earlyBirdActive ? 'bg-white animate-pulse' : 'bg-white/60'
+                    earlyBirdActive && (offerStatus.tier || earlyBirdPreview) ? 'bg-white animate-pulse' : 'bg-white/60'
                   }`}
                 />
-                <span>{earlyBirdActive ? 'Appear (Active)' : 'Hide (Off)'}</span>
+                <span>{earlyBirdPreview ? 'Preview (Active)' : earlyBirdActive && offerStatus.tier ? 'Appear (Active)' : earlyBirdActive ? 'Preview (Off)' : 'Hide (Off)'}</span>
               </button>
             </div>
           </div>

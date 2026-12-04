@@ -9,6 +9,7 @@ export const EARLY_BIRD_CONFIG = {
 };
 
 const STORAGE_KEY_ADMIN_ENABLED = 'ms_early_bird_admin_enabled';
+const STORAGE_KEY_PREVIEW_ENABLED = 'ms_early_bird_preview_enabled';
 
 export function getActiveOfferTier(date = new Date()) {
   const d = new Date(date);
@@ -23,10 +24,26 @@ export function isEarlyBirdAdminEnabled() {
   try { return localStorage.getItem(STORAGE_KEY_ADMIN_ENABLED) !== 'false'; } catch { return true; }
 }
 
+export function isEarlyBirdPreviewEnabled() {
+  if (typeof window === 'undefined') return false;
+  try { return localStorage.getItem(STORAGE_KEY_PREVIEW_ENABLED) === 'true'; } catch { return false; }
+}
+
+export function setEarlyBirdPreviewEnabled(enabled) {
+  const boolVal = Boolean(enabled);
+  if (typeof window !== 'undefined') {
+    try { localStorage.setItem(STORAGE_KEY_PREVIEW_ENABLED, boolVal ? 'true' : 'false'); } catch { /* ignore */ }
+    window.dispatchEvent(new CustomEvent('ms-offer-mode-changed', { detail: { preview: boolVal } }));
+  }
+  return boolVal;
+}
+
 export function getOfferDateStatus() {
   const tier = getActiveOfferTier();
-  const active = isEarlyBirdAdminEnabled() && Boolean(tier);
-  return { status: active ? 'active' : 'hidden', label: active ? `${tier.label} ${tier.percent}%` : 'Offer Inactive', active, tier, message: active ? `${tier.percent}% Early Bird Active` : 'Early Bird offer is not currently active' };
+  const preview = isEarlyBirdPreviewEnabled();
+  const activeTier = tier || (preview ? { ...EARLY_BIRD_CONFIG.tiers[0], validRange: 'Preview mode' } : null);
+  const active = isEarlyBirdAdminEnabled() && Boolean(activeTier);
+  return { status: active ? 'active' : 'hidden', label: active ? `${activeTier.label} ${activeTier.percent}%` : 'Offer Inactive', active, tier: activeTier, preview, message: active ? `${activeTier.percent}% Early Bird Active` : 'Early Bird offer is not currently active' };
 }
 
 export async function setEarlyBirdAdminEnabled(enabled, userEmail = 'admin') {
