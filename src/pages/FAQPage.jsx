@@ -149,7 +149,7 @@ export function FAQPage() {
           </div>
 
           <div className="p-6 bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm">
-            <h4 className="font-display font-semibold text-[#1A1A1A] text-base mb-2">Browse 9 Teaching Cabins</h4>
+            <h4 className="font-display font-semibold text-[#1A1A1A] text-base mb-2">Browse 7 Cabins &amp; 4 Open Areas</h4>
             <p className="font-body text-[#7A6A50] text-sm mb-4 font-light">
               Explore photos, seat layouts, whiteboard setups, and display technology for 4 to 30-seat rooms.
             </p>

@@ -96,8 +96,8 @@ export const FAQS = [
   {
     id: 'cabin-capacities-layout',
     category: 'Facilities & Tech',
-    question: 'How many students can a 4-seat, 10-seat, or 30-seat cabin hold comfortably?',
-    answer: 'Every cabin capacity is rated for comfortable ergonomic learning with individual desks, proper sightlines to the display screen and whiteboard, and adequate aisle space. Our 4-seat and 8-seat cabins are tailored for personalized tutoring, 10-seat and 12-seat cabins accommodate standard school or language batches, and our 30-seat seminar hall comfortably accommodates large competitive exam batches or workshops.',
+    question: 'How many students can a 4, 8, 12 or 30-seat cabin hold comfortably?',
+    answer: 'Every cabin capacity is rated for comfortable ergonomic learning with individual desks, proper sightlines to the display screen and whiteboard, and adequate aisle space. Our 4-seat and 8-seat cabins are tailored for personalized tutoring, 12-seat cabins accommodate standard school or language batches, and our 30-seat seminar hall comfortably accommodates large competitive exam batches or workshops.',
   },
 ];
 
