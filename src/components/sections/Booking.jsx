@@ -51,10 +51,6 @@ const cabinOptions = [
   'Art & Craft (16 seats)',
   'Botany (20 seats)',
   'Not sure yet',
-  '30 seats (Seminar Hall)',
-  '10 seats (Arts & Crafts Area)',
-  '10 seats (Balcony / Outdoor Area)',
-  'Not sure yet',
 ];
 
 function getInitialQuote() {
