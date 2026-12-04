@@ -7,7 +7,7 @@ const CONTACT = {
   phone:    siteConfig.contact.phone,
   whatsapp: siteConfig.contact.whatsapp,
   email:    siteConfig.contact.email,
-  address:  `${siteConfig.contact.address.floorUnit}, ${siteConfig.contact.address.mallName}, Golf Course Extension Road, Sector 57, Gurugram, Haryana — 122003`,
+  address:  siteConfig.contact.address.display,
   mapsUrl:  siteConfig.contact.mapsUrl,
 };
 
@@ -28,7 +28,7 @@ export function Contact() {
               <span className="text-[#8B6914] italic">Every Teaching Ambition.</span>
             </h2>
             <p className="font-body text-[#3E2F1F] text-base leading-relaxed mb-8 font-normal">
-              Visit Mentors Studio at Golf Course Extension Road, Sector 57, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs.
+              Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs.
             </p>
 
             {/* Hours */}
@@ -56,7 +56,7 @@ export function Contact() {
                 { icon: Phone,         label: 'Phone',    value: CONTACT.phone,    href: `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}` },
                 { icon: MessageCircle, label: 'WhatsApp', value: '+91 99900 35865', href: `https://wa.me/${CONTACT.whatsapp}` },
                 { icon: Mail,          label: 'Email',    value: CONTACT.email,    href: `mailto:${CONTACT.email}` },
-                { icon: MapPin,        label: 'Location', value: 'Golf Course Extension Road, Sector 57, Gurugram, Haryana — 122003', href: CONTACT.mapsUrl },
+                { icon: MapPin,        label: 'Location', value: CONTACT.address, href: CONTACT.mapsUrl },
               ].map(({ icon: Icon, label, value, href }) => (
                 <a
                   key={label}
@@ -83,7 +83,7 @@ export function Contact() {
           <AnimatedSection direction="right">
             <div className="border border-[#DDD0B8] rounded-sm overflow-hidden bg-[#F7F2EA] h-[540px] flex flex-col shadow-lg shadow-[#C9A96B]/6">
               <iframe
-                src="https://maps.google.com/maps?q=Golf+Course+Extension+Road+Sector+57+Gurugram&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                 className="w-full flex-1 border-0"
                 loading="lazy"
                 allowFullScreen
@@ -96,7 +96,7 @@ export function Contact() {
                     Interactive Map
                   </p>
                   <p className="font-body text-xs sm:text-sm text-[#1A1A1A] font-semibold">
-                    Golf Course Extension Road, Sector 57, Gurugram
+                    {CONTACT.address}
                   </p>
                 </div>
                 <a

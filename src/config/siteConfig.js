@@ -18,7 +18,7 @@ export const siteConfig = {
   tagline: 'You Bring the Knowledge. We Provide the Space.',
   brandTagline: 'Learn · Create · Grow',
   description:
-    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 9 air-conditioned cabins from 4 to 30 seats on Golf Course Extension Road, Sector 57. Pay per seat, flexible monthly packages.',
+    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 9 air-conditioned cabins from 4 to 30 seats at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages.',
 
   // NAP (Name, Address, Phone) & Contact
   contact: {
@@ -29,8 +29,9 @@ export const siteConfig = {
     email: 'info@mentorsstudio.co.in',
     address: {
       floorUnit: 'Unit 204, Second Floor',
-    mallName: 'Vensej Mall',
-      street: 'Golf Course Extension Road, Sector 57',
+      mallName: 'Vensej Mall',
+      display: 'Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram',
+      street: 'Unit 204, Second Floor, Vensej Mall, Sector 57, Golf Course Extension Road',
       locality: 'Sector 57, Golf Course Extension Road',
       city: 'Gurugram',
       region: 'Haryana',
@@ -42,7 +43,7 @@ export const siteConfig = {
       latitude: '28.4239',
       longitude: '77.0827',
     },
-    mapsUrl: 'https://maps.google.com/?q=Golf+Course+Extension+Road+Sector+57+Gurugram',
+    mapsUrl: 'https://maps.google.com/?q=Vensej+Mall+Sector+57+Golf+Course+Extension+Road+Gurugram',
     operatingHours: 'Monday–Saturday, 10:00 am – 8:45 pm',
     sundayHours: 'Three Sundays a month by prior manager arrangement',
   },

@@ -14,7 +14,7 @@ const CONTACT = {
   phone:    siteConfig.contact.phone,
   whatsapp: siteConfig.contact.whatsapp,
   email:    siteConfig.contact.email,
-  address:  `${siteConfig.contact.address.floorUnit}, ${siteConfig.contact.address.mallName}, Golf Course Extension Road, Sector 57, Gurugram, Haryana — 122003`,
+  address:  siteConfig.contact.address.display,
   mapsUrl:  siteConfig.contact.mapsUrl,
 };
 
@@ -249,7 +249,7 @@ export function ContactPage() {
     <div className="bg-premium-dark min-h-screen">
       <SEO
         title="Contact & Location | Mentors Studio, Golf Course Extension Road, Gurugram"
-        description="Visit Mentors Studio at Golf Course Extension Road, Sector 57, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
+        description="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
         canonicalPath="/contact"
         schema={getLocalBusinessSchema()}
         breadcrumbs={[{ name: 'Contact & Location', path: '/contact' }]}
@@ -258,7 +258,7 @@ export function ContactPage() {
       <PageHero
         label="Contact & Location"
         title="The Right Space for Every Teaching Ambition."
-        subtitle="Visit Mentors Studio at Golf Course Extension Road, Sector 57, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
+        subtitle="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
         image="/images/reception-lobby.png"
         cta={{ label: 'Send an Enquiry', to: '#enquiry-form' }}
       />
@@ -272,7 +272,7 @@ export function ContactPage() {
             { icon: Phone,         label: 'Phone',    value: CONTACT.phone,    href: `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}` },
             { icon: MessageCircle, label: 'WhatsApp', value: '+91 99900 35865', href: `https://wa.me/${CONTACT.whatsapp}` },
             { icon: Mail,          label: 'Email',    value: CONTACT.email,    href: `mailto:${CONTACT.email}` },
-            { icon: MapPin,        label: 'Location', value: 'Sector 57, Gurugram', href: CONTACT.mapsUrl },
+            { icon: MapPin,        label: 'Location', value: CONTACT.address, href: CONTACT.mapsUrl },
           ].map(({ icon: Icon, label, value, href }) => (
             <a
               key={label}
@@ -336,7 +336,7 @@ export function ContactPage() {
               </div>
               <div className="h-[280px]">
                 <iframe
-                  src="https://maps.google.com/maps?q=Golf+Course+Extension+Road+Sector+57+Gurugram&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                   className="w-full h-full border-0"
                   loading="lazy"
                   allowFullScreen

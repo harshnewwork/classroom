@@ -78,7 +78,7 @@ export function Footer() {
               </a>
               <div className="flex items-center gap-2.5 text-[#EADCC8]">
                 <MapPin size={14} className="text-[#D4B87A] flex-shrink-0" />
-                <span className="font-body text-xs tracking-wide">{siteConfig.contact.address.locality}, Gurugram</span>
+                <span className="font-body text-xs tracking-wide">{siteConfig.contact.address.display}</span>
               </div>
             </div>
           </div>
@@ -126,7 +126,7 @@ export function Footer() {
           <div>
             <p className="font-display font-bold text-[#F7F2EA] text-lg">Ready to start teaching?</p>
             <p className="font-body text-[#EADCC8] text-xs mt-1 tracking-wide font-medium">
-              Golf Course Extension Road, Sector 57, Gurugram
+              {siteConfig.contact.address.display}
             </p>
           </div>
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
@@ -143,7 +143,7 @@ export function Footer() {
         {/* ── Copyright ── */}
         <div className="border-t border-[#3A3228] py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="font-body text-[10.5px] text-[#A89880] tracking-wide">
-            © {new Date().getFullYear()} Mentors Studio, by The Vensej. Golf Course Extension Road, Sector 57, Gurugram.
+            © {new Date().getFullYear()} Mentors Studio, by The Vensej. {siteConfig.contact.address.display}.
           </p>
           <p className="font-body text-[10.5px] text-[#A89880] tracking-wide">
             All prices exclude GST · Subject to change without notice

@@ -37,7 +37,7 @@ export const FAQS = [
     id: 'location-directions',
     category: 'Location & Access',
     question: 'Where exactly is Mentors Studio located relative to Golf Course Extension Road and Sector 57?',
-    answer: `Mentors Studio is located in a prominent commercial mall directly on Golf Course Extension Road, Sector 57, Gurugram, Haryana 122003. This central micro-market sits minutes from Sushant Lok II/III, Sector 56 Metro Station, Sohna Road, and Golf Course Road, making it readily accessible for students commuting from DLF Phase 5, Nirvana Country, and across New Gurgaon.`,
+    answer: `Mentors Studio is located at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram, Haryana 122003. This central micro-market sits minutes from Sushant Lok II/III, Sector 56 Metro Station, Sohna Road, and Golf Course Road, making it readily accessible for students commuting from DLF Phase 5, Nirvana Country, and across New Gurgaon.`,
   },
   {
     id: 'age-groups-subjects',
