@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { AdminHistoryModal } from './AdminHistoryModal';
 import { AdminEnquiries } from './AdminEnquiries';
 import { AdminRoomAvailability } from './AdminRoomAvailability';
+import { cabins } from '../data/cabins';
 import { NavLogo } from '../components/ui/Logo';
 import {
   isEarlyBirdAdminEnabled,
@@ -37,6 +38,18 @@ export function AdminDashboard({ user, onSignOut }) {
   const [earlyBirdSaving, setEarlyBirdSaving] = useState(false);
   const [earlyBirdPreview, setEarlyBirdPreview] = useState(() => isEarlyBirdPreviewEnabled());
   const offerStatus = getOfferDateStatus();
+
+  const canonicalRooms = useCallback((remoteRooms = []) => {
+    const remoteById = new Map(remoteRooms.map((room) => [String(room.id), room]));
+    return cabins.map((cabin) => {
+      const remote = remoteById.get(cabin.id);
+      return {
+        ...cabin,
+        is_booked: remote?.is_booked ?? false,
+        booked_note: remote?.booked_note ?? null,
+      };
+    });
+  }, []);
 
   useEffect(() => {
     fetchEarlyBirdAdminSetting().then((val) => {
@@ -115,20 +128,23 @@ export function AdminDashboard({ user, onSignOut }) {
     if (!silent) setLoading(true);
 
     try {
-      if (!supabase) return;
+      if (!supabase) {
+        setRooms(canonicalRooms());
+        return;
+      }
       const { data, error: fetchErr } = await supabase
         .from('rooms')
         .select('*')
         .order('name', { ascending: true });
 
       if (fetchErr) throw fetchErr;
-      setRooms(data || []);
+      setRooms(canonicalRooms(data || []));
     } catch (err) {
       showToast(err.message || 'Failed to fetch rooms', 'error');
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [showToast]);
+  }, [canonicalRooms, showToast]);
 
   // Fetch count of pending "new" enquiries for tab badge
   const fetchNewEnquiriesCount = useCallback(async () => {
@@ -153,7 +169,10 @@ export function AdminDashboard({ user, onSignOut }) {
 
     async function initialLoad() {
       try {
-        if (!supabase) return;
+        if (!supabase) {
+          setRooms(canonicalRooms());
+          return;
+        }
         const { data, error: fetchErr } = await supabase
           .from('rooms')
           .select('*')
@@ -161,7 +180,7 @@ export function AdminDashboard({ user, onSignOut }) {
 
         if (fetchErr) throw fetchErr;
         if (!ignore && data) {
-          setRooms(data);
+          setRooms(canonicalRooms(data));
         }
         await fetchNewEnquiriesCount();
       } catch (err) {
@@ -188,16 +207,14 @@ export function AdminDashboard({ user, onSignOut }) {
         (payload) => {
           if (payload.eventType === 'UPDATE') {
             setRooms((currentRooms) =>
-              currentRooms.map((r) =>
-                r.id === payload.new.id ? { ...r, ...payload.new } : r
+                currentRooms.map((r) =>
+                r.id === payload.new.id ? { ...r, is_booked: payload.new.is_booked, booked_note: payload.new.booked_note } : r
               )
             );
           } else if (payload.eventType === 'INSERT') {
-            setRooms((currentRooms) => [...currentRooms, payload.new]);
+            setRooms((currentRooms) => currentRooms);
           } else if (payload.eventType === 'DELETE') {
-            setRooms((currentRooms) =>
-              currentRooms.filter((r) => r.id !== payload.old.id)
-            );
+            setRooms((currentRooms) => currentRooms);
           }
         }
       )

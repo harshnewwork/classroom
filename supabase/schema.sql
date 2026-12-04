@@ -451,17 +451,17 @@ alter publication supabase_realtime add table public.room_slot_bookings;
 -- ==============================================================================
 insert into public.rooms (id, name, capacity, type, is_booked, booked_note)
 values
-  ('A', 'Cabin A', 6, 'Standard', false, null),
-  ('B', 'Cabin B', 6, 'Standard', false, null),
-  ('C', 'Cabin C', 6, 'Standard', false, null),
+  ('A', 'Cabin A', 4, 'Standard', false, null),
+  ('B', 'Cabin B', 4, 'Standard', false, null),
+  ('C', 'Cabin C', 8, 'Standard', false, null),
   ('D', 'Cabin D', 8, 'Standard', false, null),
-  ('E', 'Cabin E', 10, 'Medium', false, null),
-  ('F', 'Cabin F', 10, 'Medium', false, null),
-  ('G', 'Cabin G', 12, 'Large', false, null),
-  ('H', 'Cabin H', 12, 'Large', false, null),
-  ('I', 'Cabin I', 24, 'Seminar', false, null),
-  ('ARTS', 'Arts & Crafts Area', 16, 'Open Area', false, null),
-  ('BALCONY', 'Balcony / Botany Area', 10, 'Open Area', false, null)
+  ('E', 'Cabin E', 12, 'Large', false, null),
+  ('F', 'Cabin F', 12, 'Large', false, null),
+  ('G', 'Cabin G', 30, 'Seminar', false, null),
+  ('ARTS', 'Art & Craft', 16, 'Open Area', false, null),
+  ('BALCONY', 'Botany', 20, 'Open Area', false, null),
+  ('OPEN1', 'Open Seating 1', 10, 'Open Area', false, null),
+  ('OPEN2', 'Open Seating 2', 10, 'Open Area', false, null)
 on conflict (id) do update set
   name = excluded.name,
   capacity = excluded.capacity,
