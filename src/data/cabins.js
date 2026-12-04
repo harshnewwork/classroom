@@ -8,8 +8,8 @@ export const cabins = [
   { id: 'G', name: 'Cabin G', capacity: 30, minBillable: 24, type: 'Seminar', description: 'Our flagship 30-seat seminar hall for large batches and workshops.', image: '/images/studio-classroom-08.png', tags: ['Whiteboard', 'Digital Screen', 'AC', 'Wi-Fi'] },
   { id: 'ARTS', name: 'Art & Craft', capacity: 16, minBillable: 13, type: 'Open Area', description: 'A dedicated open creative area for arts, crafts, music and hands-on making activities.', image: '/images/classroom-music.png', tags: ['Open Plan', 'Natural Light', 'Storage'] },
   { id: 'BALCONY', name: 'Botany Area', capacity: 20, minBillable: 16, type: 'Open Area', description: 'A unique private outdoor balcony for botany, nature study and experiential learning.', image: '/images/terrace-balcony.png', tags: ['Outdoor', 'Natural Setting', 'Private Balcony'], note: 'Open-air experiential learning area.' },
-  { id: 'OPEN1', name: 'Open Seating 1', capacity: 10, minBillable: 8, type: 'Open Area', description: 'Flexible open seating for collaborative teaching and study.', image: '/images/studio-classroom-04.png', tags: ['Open Plan', 'Natural Light', 'Storage'] },
-  { id: 'OPEN2', name: 'Open Seating 2', capacity: 10, minBillable: 8, type: 'Open Area', description: 'Flexible open seating for collaborative teaching and study.', image: '/images/studio-classroom-03.png', tags: ['Open Plan', 'Natural Light', 'Storage'] },
+  { id: 'OPEN1', name: 'Open Seating 1', capacity: 10, minBillable: 8, type: 'Open Area', description: 'Flexible open seating for collaborative teaching and study.', image: '/images/open-area-01.jpg', tags: ['Open Plan', 'Natural Light', 'Storage'] },
+  { id: 'OPEN2', name: 'Open Seating 2', capacity: 10, minBillable: 8, type: 'Open Area', description: 'Flexible open seating for collaborative teaching and study.', image: '/images/open-area-02.jpg', tags: ['Open Plan', 'Natural Light', 'Storage'] },
 ];
 
 export const cabinCapacities = [...new Set(cabins.map(c => c.capacity))].sort((a, b) => a - b);
