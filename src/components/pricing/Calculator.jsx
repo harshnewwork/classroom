@@ -472,7 +472,7 @@ export function Calculator({
                 isDark ? 'bg-[#2E2319] border-[#C9A96B]/30 text-[#D4B87A]' : 'bg-[#FFF9EE] border-[#C9A96B]/60 text-[#8B6914]'
               }`}>
                 <Sparkles size={12} className="flex-shrink-0" />
-                <span className="leading-snug">Early Bird replaces the package discount when it saves more.</span>
+                <span className="leading-snug">Early bird replaces the package discount (you get whichever is higher).</span>
               </div>
 
               <div className="flex flex-col gap-2 w-full min-w-0">
