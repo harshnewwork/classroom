@@ -10,7 +10,6 @@ import {
   ArrowRight,
   Calculator as CalcIcon,
   CheckCircle2,
-  Layers,
   Minus,
   Plus,
 } from 'lucide-react';
@@ -124,8 +123,7 @@ export function Calculator({
       const status = getOfferDateStatus();
       if (status.active) {
         setSelectedEarlyBird(true);
-        // Keep the package selection visible; pricing applies the larger discount only.
-        setSelectedPkgDiscount(true);
+        setSelectedPkgDiscount(false);
         setCalculatorHalo(true);
         setTimeout(() => setCalculatorHalo(false), 2400);
       }
@@ -201,9 +199,7 @@ export function Calculator({
     const cabinFormatted = cabinObj ? `${cabinObj.name} (${cabinObj.capacity} seats)` : `${cabinCap} seats`;
 
     let discountSummary;
-    if (appliedPkgDiscount && appliedEarlyBird) {
-      discountSummary = result.discountLabel;
-    } else if (appliedEarlyBird) {
+    if (appliedEarlyBird) {
       discountSummary = result.discountLabel;
     } else if (appliedPkgDiscount) {
       discountSummary = `${result.label} tier (${result.discountLabel})`;
@@ -456,11 +452,7 @@ export function Calculator({
                   </p>
                 </div>
 
-                {appliedPkgDiscount && appliedEarlyBird ? (
-                  <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A96B] text-[#1A1A1A] animate-pulse flex items-center gap-1 flex-shrink-0">
-                    <Layers size={10} /> Both Stacked
-                  </span>
-                ) : appliedEarlyBird ? (
+                {appliedEarlyBird ? (
                   <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A96B] text-[#1A1A1A] animate-pulse flex-shrink-0">
                     30% Early Bird
                   </span>
@@ -486,7 +478,7 @@ export function Calculator({
               <div className="flex flex-col gap-2 w-full min-w-0">
                 {/* Checkbox 1: Package Discount */}
                 <label
-                  onClick={() => setSelectedPkgDiscount((v) => !v)}
+                  onClick={() => setSelectedPkgDiscount((v) => { const next = !v; if (next) setSelectedEarlyBird(false); return next; })}
                   className={`p-2.5 sm:p-3 rounded-sm border cursor-pointer flex items-start gap-2.5 sm:gap-3 transition-all w-full min-w-0 ${
                     selectedPkgDiscount
                       ? isDark
@@ -500,7 +492,7 @@ export function Calculator({
                   <input
                     type="checkbox"
                     checked={selectedPkgDiscount}
-                    onChange={(e) => setSelectedPkgDiscount(e.target.checked)}
+                    onChange={(e) => { setSelectedPkgDiscount(e.target.checked); if (e.target.checked) setSelectedEarlyBird(false); }}
                     onClick={(e) => e.stopPropagation()}
                     className="mt-1 cursor-pointer w-4 h-4 rounded-xs flex-shrink-0"
                     style={{ accentColor: isDark ? '#C9A96B' : '#8B6914' }}
@@ -529,7 +521,7 @@ export function Calculator({
                 {/* Checkbox 2: Early Bird Offer (30% off) */}
                 <label
                   onClick={() => {
-                    if (offerStatus.active) setSelectedEarlyBird((v) => !v);
+                    if (offerStatus.active) { setSelectedEarlyBird((v) => { const next = !v; if (next) setSelectedPkgDiscount(false); return next; }); }
                   }}
                   className={`p-2.5 sm:p-3 rounded-sm border flex items-start gap-2.5 sm:gap-3 transition-all w-full min-w-0 ${
                     !offerStatus.active
@@ -547,7 +539,7 @@ export function Calculator({
                     type="checkbox"
                     disabled={!offerStatus.active}
                     checked={selectedEarlyBird}
-                    onChange={(e) => setSelectedEarlyBird(e.target.checked)}
+                    onChange={(e) => { setSelectedEarlyBird(e.target.checked); if (e.target.checked) setSelectedPkgDiscount(false); }}
                     onClick={(e) => e.stopPropagation()}
                     className="mt-1 cursor-pointer w-4 h-4 rounded-xs flex-shrink-0"
                     style={{ accentColor: isDark ? '#C9A96B' : '#8B6914' }}
@@ -605,6 +597,7 @@ export function Calculator({
                             e.stopPropagation();
                             setPromoCodeInput('EARLYBIRD30');
                             setSelectedEarlyBird(true);
+                            setSelectedPkgDiscount(false);
                           }}
                           className={`font-mono text-[10px] sm:text-xs font-semibold px-2 py-1.5 rounded-xs border transition-colors cursor-pointer flex-shrink-0 ${
                             isDark
@@ -638,9 +631,7 @@ export function Calculator({
                   <span className={`font-mono text-xs sm:text-sm font-bold truncate ${
                     isDark ? 'text-[#D4B87A]' : 'text-[#8B6914]'
                   }`}>
-                    {selectedPkgDiscount && selectedEarlyBird ? (
-                      `Save ₹${Math.round(previewCalculation.savingsVsBase).toLocaleString('en-IN')} (Stacked)`
-                    ) : selectedEarlyBird ? (
+                    {selectedEarlyBird ? (
                       `Save ₹${Math.round(previewCalculation.savingsVsBase).toLocaleString('en-IN')} (30% off)`
                     ) : selectedPkgDiscount ? (
                       previewCalculation.savingsVsBase > 0 ? (
@@ -748,11 +739,7 @@ export function Calculator({
               </h3>
             </div>
 
-            {appliedPkgDiscount && appliedEarlyBird ? (
-              <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A] shadow-xs flex items-center gap-1 flex-shrink-0">
-                <Layers size={11} /> Both Applied
-              </span>
-            ) : appliedEarlyBird ? (
+            {appliedEarlyBird ? (
               <span className="font-mono text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A] shadow-xs flex-shrink-0">
                 30% Early Bird
               </span>
@@ -802,11 +789,7 @@ export function Calculator({
                     </span>
                     {/* Visual Tag for Rate line */}
                     <div className="mt-0.5">
-                      {appliedPkgDiscount && appliedEarlyBird ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-[#C9A96B]/25 text-[#8B6914] dark:text-[#D4B87A] border border-[#C9A96B]/50 animate-pulse leading-tight">
-                          🎉 {result.discountLabel}
-                        </span>
-                      ) : appliedEarlyBird ? (
+                      {appliedEarlyBird ? (
                         <span className="inline-flex items-center gap-1 font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-[#C9A96B]/25 text-[#8B6914] dark:text-[#D4B87A] border border-[#C9A96B]/50 animate-pulse leading-tight">
                           🎉 {result.discountLabel}
                         </span>
@@ -917,11 +900,7 @@ export function Calculator({
                       <p className="font-display font-bold text-[#F7F2EA] text-xs sm:text-sm">
                         Package Total with GST
                       </p>
-                      {appliedPkgDiscount && appliedEarlyBird ? (
-                        <span className="font-mono text-[8.5px] sm:text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A]">
-                          Stacked
-                        </span>
-                      ) : appliedEarlyBird ? (
+                      {appliedEarlyBird ? (
                         <span className="font-mono text-[8.5px] sm:text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-xs bg-[#C9A96B] text-[#1A1A1A]">
                           30% Off
                         </span>
