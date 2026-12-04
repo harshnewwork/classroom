@@ -41,7 +41,7 @@ export function setEarlyBirdPreviewEnabled(enabled) {
 export function getOfferDateStatus() {
   const tier = getActiveOfferTier();
   const preview = isEarlyBirdPreviewEnabled();
-  const activeTier = tier || (preview ? { ...EARLY_BIRD_CONFIG.tiers[0], validRange: 'Preview mode' } : null);
+  const activeTier = tier || (preview ? EARLY_BIRD_CONFIG.tiers[0] : null);
   const active = isEarlyBirdAdminEnabled() && Boolean(activeTier);
   return { status: active ? 'active' : 'hidden', label: active ? `${activeTier.label} ${activeTier.percent}%` : 'Offer Inactive', active, tier: activeTier, preview, message: active ? `${activeTier.percent}% Early Bird Active` : 'Early Bird offer is not currently active' };
 }
