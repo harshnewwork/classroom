@@ -163,14 +163,14 @@ export function FloatingEarlyBird() {
 
   return (
     <AnimatePresence>
-      {offerStatus.active && !dismissed && (scrolledPastTop || topBannerDismissed) && (
+      {offerStatus.active && !dismissed && (
         <motion.div
           key="floating-early-bird-card"
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.95 }}
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 max-w-[340px] sm:max-w-[380px]"
+          className="fixed bottom-24 right-4 sm:bottom-6 sm:right-[420px] z-40 max-w-[340px] sm:max-w-[380px]"
         >
           <div
             onClick={handleClick}
