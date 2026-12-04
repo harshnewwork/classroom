@@ -22,10 +22,10 @@ export const siteConfig = {
 
   // NAP (Name, Address, Phone) & Contact
   contact: {
-    phone: '+91 99900 35865',
-    phoneDisplay: '+91 99900 35865',
-    whatsapp: '919990035865',
-    whatsappDisplay: '+91 99900 35865',
+    phone: '+91 99900 35859',
+    phoneDisplay: '+91 99900 35859',
+    whatsapp: '919990035859',
+    whatsappDisplay: '+91 99900 35859',
     email: 'info@mentorsstudio.co.in',
     address: {
       floorUnit: 'Unit 204, Second Floor',

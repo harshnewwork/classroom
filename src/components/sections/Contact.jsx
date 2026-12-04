@@ -54,7 +54,7 @@ export function Contact() {
             <div className="flex flex-col gap-3">
               {[
                 { icon: Phone,         label: 'Phone',    value: CONTACT.phone,    href: `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}` },
-                { icon: MessageCircle, label: 'WhatsApp', value: '+91 99900 35865', href: `https://wa.me/${CONTACT.whatsapp}` },
+                { icon: MessageCircle, label: 'WhatsApp', value: siteConfig.contact.whatsappDisplay, href: `https://wa.me/${CONTACT.whatsapp}` },
                 { icon: Mail,          label: 'Email',    value: CONTACT.email,    href: `mailto:${CONTACT.email}` },
                 { icon: MapPin,        label: 'Location', value: CONTACT.address, href: CONTACT.mapsUrl },
               ].map(({ icon: Icon, label, value, href }) => (

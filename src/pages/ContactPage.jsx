@@ -270,7 +270,7 @@ export function ContactPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { icon: Phone,         label: 'Phone',    value: CONTACT.phone,    href: `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}` },
-            { icon: MessageCircle, label: 'WhatsApp', value: '+91 99900 35865', href: `https://wa.me/${CONTACT.whatsapp}` },
+            { icon: MessageCircle, label: 'WhatsApp', value: siteConfig.contact.whatsappDisplay, href: `https://wa.me/${CONTACT.whatsapp}` },
             { icon: Mail,          label: 'Email',    value: CONTACT.email,    href: `mailto:${CONTACT.email}` },
             { icon: MapPin,        label: 'Location', value: CONTACT.address, href: CONTACT.mapsUrl },
           ].map(({ icon: Icon, label, value, href }) => (
