@@ -14,6 +14,12 @@ const navLinks = [
   { label: 'Contact',       to: '/contact' },
 ];
 
+const socialLinks = [
+  { label: 'Instagram', shortLabel: 'IG', href: siteConfig.social.instagram },
+  { label: 'Facebook', shortLabel: 'f', href: siteConfig.social.facebook },
+  { label: 'YouTube', shortLabel: 'YT', href: siteConfig.social.youtube },
+];
+
 export function Footer() {
   return (
     <footer className="bg-[#1A1A1A] text-[#EADCC8] relative overflow-hidden">
@@ -79,6 +85,24 @@ export function Footer() {
               <div className="flex items-center gap-2.5 text-[#EADCC8]">
                 <MapPin size={14} className="text-[#D4B87A] flex-shrink-0" />
                 <span className="font-body text-xs tracking-wide">{siteConfig.contact.address.display}</span>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="font-mono text-[9.5px] tracking-[0.3em] uppercase text-[#D4B87A] font-bold mb-3">Follow Us</p>
+              <div className="flex items-center gap-3">
+                {socialLinks.map(({ label, shortLabel, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Mentors Studio on ${label}`}
+                    className="w-9 h-9 flex items-center justify-center rounded-sm border border-[#C9A96B]/40 text-[#D4B87A] hover:bg-[#C9A96B] hover:text-[#1A1A1A] transition-colors"
+                  >
+                    <span className="font-mono text-xs font-bold">{shortLabel}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

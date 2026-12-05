@@ -48,6 +48,7 @@ export function getLocalBusinessSchema() {
       siteConfig.social.googleBusinessProfile,
       siteConfig.social.instagram,
       siteConfig.social.facebook,
+      siteConfig.social.youtube,
     ],
   };
 }

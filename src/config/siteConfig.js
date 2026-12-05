@@ -51,8 +51,9 @@ export const siteConfig = {
   // Social & GBP Links
   social: {
     googleBusinessProfile: '[GOOGLE_BUSINESS_PROFILE_URL]',
-    instagram: '[INSTAGRAM_URL]',
-    facebook: '[FACEBOOK_URL]',
+    instagram: 'https://www.instagram.com/mentorsstudioofficial/',
+    facebook: 'https://www.facebook.com/people/Mentors-Studio/61594246713097/',
+    youtube: 'https://www.youtube.com/@Mentors_Studio_by_the_vensej',
   },
 
   // Default sharing assets
