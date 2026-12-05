@@ -9,6 +9,7 @@ import { FloatingEarlyBird } from './components/pricing/FloatingEarlyBird';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { LoadingScreen }    from './components/ui/LoadingScreen';
 import { fetchEarlyBirdAdminSetting } from './data/earlyBird';
+import { initAnalytics, trackPageView } from './lib/analytics';
 
 import { HomePage }         from './pages/HomePage';
 import { SpacesPage }       from './pages/SpacesPage';
@@ -30,7 +31,11 @@ export function AppContent() {
 
   useEffect(() => {
     fetchEarlyBirdAdminSetting();
+    initAnalytics();
   }, []);
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
   const isAdminRoute =
     location.pathname === ADMIN_ROUTE ||
     location.pathname.startsWith(`${ADMIN_ROUTE}/`);
