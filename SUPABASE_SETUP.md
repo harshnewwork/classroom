@@ -2,6 +2,10 @@
 
 This guide documents the setup, database migration, and operational procedures for the hidden admin panel, calendar date/time-slot room availability, and background enquiry synchronization.
 
+## Early Bird Offer Setting
+
+The offer visibility and preview toggle uses `public.site_settings`. If the website reports `PGRST205` for this table, run [`supabase/create_site_settings.sql`](supabase/create_site_settings.sql) in **Supabase Dashboard → SQL Editor**. This creates the missing table, enables public reads, restricts writes to authenticated admins, seeds the offer row, and refreshes the API schema cache. The admin account must also have a matching row in `public.admins` for writes to succeed.
+
 ---
 
 ## 1. Architecture Overview
