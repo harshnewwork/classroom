@@ -107,8 +107,9 @@ export function AdminDashboard({ user, onSignOut }) {
         await setEarlyBirdPreviewEnabled(nextPreview, user?.email);
         setEarlyBirdPreview(nextPreview);
         showToast(nextPreview ? '✓ Early Bird preview is now visible across devices.' : '✓ Early Bird preview is now hidden across devices.', 'success');
-      } catch {
-        showToast('Could not save the shared preview setting. Check database access.', 'error');
+      } catch (error) {
+        const detail = error?.code ? `${error.code}: ${error.message}` : error?.message;
+        showToast(`Preview was not synced. ${detail || 'Check the database connection and admin access.'}`, 'error');
       } finally {
         setEarlyBirdSaving(false);
       }
@@ -125,8 +126,9 @@ export function AdminDashboard({ user, onSignOut }) {
           : '✓ Early Bird offer is now HIDDEN and disabled across the site.',
         'success'
       );
-    } catch {
-      showToast('Saved locally. Could not update remote database table.', 'error');
+    } catch (error) {
+      const detail = error?.code ? `${error.code}: ${error.message}` : error?.message;
+      showToast(`Offer setting was not synced. ${detail || 'Check the database connection and admin access.'}`, 'error');
     } finally {
       setEarlyBirdSaving(false);
     }
