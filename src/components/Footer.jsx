@@ -15,10 +15,28 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { label: 'Instagram', shortLabel: 'IG', href: siteConfig.social.instagram },
-  { label: 'Facebook', shortLabel: 'f', href: siteConfig.social.facebook },
-  { label: 'YouTube', shortLabel: 'YT', href: siteConfig.social.youtube },
+  { label: 'Instagram', icon: 'instagram', href: siteConfig.social.instagram },
+  { label: 'Facebook', icon: 'facebook', href: siteConfig.social.facebook },
+  { label: 'YouTube', icon: 'youtube', href: siteConfig.social.youtube },
 ];
+
+function SocialIcon({ name }) {
+  if (name === 'instagram') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>;
+  }
+  if (name === 'facebook') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[18px] h-[18px]" fill="currentColor">
+      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z" />
+    </svg>;
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[19px] h-[19px]" fill="currentColor">
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+  </svg>;
+}
 
 export function Footer() {
   return (
@@ -91,7 +109,7 @@ export function Footer() {
             <div className="mt-6">
               <p className="font-mono text-[9.5px] tracking-[0.3em] uppercase text-[#D4B87A] font-bold mb-3">Follow Us</p>
               <div className="flex items-center gap-3">
-                {socialLinks.map(({ label, shortLabel, href }) => (
+                {socialLinks.map(({ label, icon, href }) => (
                   <a
                     key={label}
                     href={href}
@@ -100,7 +118,7 @@ export function Footer() {
                     aria-label={`Mentors Studio on ${label}`}
                     className="w-9 h-9 flex items-center justify-center rounded-sm border border-[#C9A96B]/40 text-[#D4B87A] hover:bg-[#C9A96B] hover:text-[#1A1A1A] transition-colors"
                   >
-                    <span className="font-mono text-xs font-bold">{shortLabel}</span>
+                    <SocialIcon name={icon} />
                   </a>
                 ))}
               </div>
