@@ -163,7 +163,7 @@ export function FloatingEarlyBird() {
 
   return (
     <AnimatePresence>
-      {offerStatus.active && !dismissed && (
+      {offerStatus.visible && !dismissed && (
         <motion.div
           key="floating-early-bird-card"
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
@@ -199,7 +199,7 @@ export function FloatingEarlyBird() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="font-mono text-[9px] tracking-[0.16em] uppercase font-bold text-[#D4B87A] bg-[#C9A96B]/15 px-1.5 py-0.5 rounded-xs">
-                    Limited Time
+                    {offerStatus.active ? 'Limited Time' : 'Starts Dec 7'}
                   </span>
                   <span className="font-mono text-[9px] text-[#A89880]">
                     {offerStatus.tier?.validRange}

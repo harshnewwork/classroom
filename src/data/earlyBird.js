@@ -2,7 +2,7 @@ import { supabase } from '../lib/supabaseClient.js';
 
 export const EARLY_BIRD_CONFIG = {
   tiers: [
-    { percent: 30, rate: 0.30, label: 'SUPER EARLY BIRD', validRange: '5–13 Dec 2026', promoCode: 'EARLYBIRD30' },
+    { percent: 30, rate: 0.30, label: 'SUPER EARLY BIRD', validRange: '7–13 Dec 2026', promoCode: 'EARLYBIRD30' },
     { percent: 25, rate: 0.25, label: 'EARLY BIRD', validRange: '14–20 Dec 2026', promoCode: 'EARLYBIRD25' },
   ],
   terms: 'Replaces package discount.',
@@ -14,7 +14,7 @@ const STORAGE_KEY_PREVIEW_ENABLED = 'ms_early_bird_preview_enabled';
 export function getActiveOfferTier(date = new Date()) {
   const d = new Date(date);
   if (d.getFullYear() !== 2026 || d.getMonth() !== 11) return null;
-  if (d.getDate() >= 5 && d.getDate() <= 13) return EARLY_BIRD_CONFIG.tiers[0];
+  if (d.getDate() >= 7 && d.getDate() <= 13) return EARLY_BIRD_CONFIG.tiers[0];
   if (d.getDate() >= 14 && d.getDate() <= 20) return EARLY_BIRD_CONFIG.tiers[1];
   return null;
 }
@@ -41,9 +41,23 @@ export function setEarlyBirdPreviewEnabled(enabled) {
 export function getOfferDateStatus() {
   const tier = getActiveOfferTier();
   const preview = isEarlyBirdPreviewEnabled();
+  const now = new Date();
+  const upcomingTier = !tier && now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 5 && now.getDate() <= 6
+    ? EARLY_BIRD_CONFIG.tiers[0]
+    : null;
   const activeTier = tier || (preview ? EARLY_BIRD_CONFIG.tiers[0] : null);
   const active = isEarlyBirdAdminEnabled() && Boolean(activeTier);
-  return { status: active ? 'active' : 'hidden', label: active ? `${activeTier.label} ${activeTier.percent}%` : 'Offer Inactive', active, tier: activeTier, preview, message: active ? `${activeTier.percent}% Early Bird Active` : 'Early Bird offer is not currently active' };
+  const upcoming = isEarlyBirdAdminEnabled() && !active && Boolean(upcomingTier);
+  const displayTier = activeTier || (upcoming ? upcomingTier : null);
+  return {
+    status: active ? 'active' : upcoming ? 'upcoming' : 'hidden',
+    label: active ? `${activeTier.label} ${activeTier.percent}%` : upcoming ? `${upcomingTier.label} ${upcomingTier.percent}%` : 'Offer Inactive',
+    active,
+    visible: active || upcoming,
+    tier: displayTier,
+    preview,
+    message: active ? `${activeTier.percent}% Early Bird Active` : upcoming ? `${upcomingTier.percent}% Early Bird starts ${upcomingTier.validRange}` : 'Early Bird offer is not currently active',
+  };
 }
 
 export async function setEarlyBirdAdminEnabled(enabled, userEmail = 'admin') {

@@ -65,7 +65,7 @@ export function EarlyBirdTopBanner() {
     }
   };
 
-  if (!offerStatus.active || dismissed) {
+  if (!offerStatus.visible || dismissed) {
     return null;
   }
 
@@ -107,7 +107,7 @@ export function EarlyBirdTopBanner() {
 
             {/* CTA Pill button */}
             <span className="inline-flex items-center gap-1 font-body text-[11px] sm:text-xs text-[#FFFDF9] font-bold underline decoration-[#C9A96B] decoration-2 underline-offset-4 group-hover:text-[#D4B87A] group-hover:decoration-white transition-all ml-1 sm:ml-2">
-              <span>Calculate &amp; Lock Your Rate</span>
+              <span>{offerStatus.active ? 'Calculate & Lock Your Rate' : 'Offer Starts Dec 7'}</span>
               <ArrowRight size={13} className="text-[#C9A96B] group-hover:translate-x-1 transition-transform" />
             </span>
           </div>
