@@ -45,7 +45,7 @@ export function FAQPage() {
       <PageHero
         label="FAQ & Knowledge Base"
         title={<>Got Questions? <span className="text-gradient">We’ve Got Classrooms (and Answers).</span></>}
-        subtitle="Everything you need to know about classroom rental in Gurugram before you walk in and teach — per-seat billing, 4–30 seat cabin specs, flexible timings, and 7-day access on Golf Course Extension Road."
+        subtitle="Everything you need to know about classroom rental at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram before you walk in and teach — per-seat billing, 4–30 seat cabin specs, flexible timings, and 7-day access."
         image="/images/studio-classroom-08.png"
         cta={{ label: 'Ask a Question', to: '/contact#enquiry-form' }}
       />

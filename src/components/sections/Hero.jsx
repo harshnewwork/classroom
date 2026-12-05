@@ -15,7 +15,7 @@ export function Hero() {
       <div className="absolute inset-0" aria-hidden="true">
         <img
           src="/images/reception-lobby.png"
-          alt="Mentors Studio Reception and Campus Corridor — Furnished teaching spaces and classrooms for rent on Golf Course Extension Road, Sector 57, Gurugram"
+          alt="Mentors Studio Reception and Campus Corridor — Furnished teaching spaces and classrooms for rent at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram"
           className="h-full w-full object-cover object-center"
           fetchPriority="high"
         />

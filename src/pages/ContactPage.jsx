@@ -248,7 +248,7 @@ export function ContactPage() {
   return (
     <div className="bg-premium-dark min-h-screen">
       <SEO
-        title="Contact & Location | Mentors Studio, Golf Course Extension Road, Gurugram"
+        title="Contact & Location | Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram"
         description="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
         canonicalPath="/contact"
         schema={getLocalBusinessSchema()}

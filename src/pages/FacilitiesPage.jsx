@@ -59,7 +59,7 @@ const facilitiesDetailed = [
     summary: 'Professional support every operating day.',
     details: [
       'Dedicated manager handles the shared booking calendar',
-      'Prevents double bookings across all 9 cabins and 2 open areas',
+      'Prevents double bookings across all 7 cabins and 4 open areas',
       'Assists with educator onboarding and student reception',
       'Available on the floor throughout all 10:00 am to 8:45 pm hours',
       'Single point of contact for schedule adjustments and batch extensions',
@@ -281,7 +281,7 @@ export function FacilitiesPage() {
         <div className="bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm p-8 lg:p-12 text-center shadow-sm">
           <h3 className="font-display font-bold text-[#1A1A1A] text-2xl mb-3">Ready to experience the space firsthand?</h3>
           <p className="font-body font-normal text-[#3E2F1F] text-base mb-8 max-w-lg mx-auto">
-            Schedule a walkthrough on Golf Course Extension Road, Sector 57. Bring your students for a complimentary demo session before committing.
+            Schedule a walkthrough at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Bring your students for a complimentary demo session before committing.
           </p>
           <Link
             to="/contact"

@@ -281,7 +281,7 @@ export function PricingPage() {
         <div className="bg-[#1A1A1A] border border-[#C9A96B]/20 rounded-sm p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="font-display font-bold text-[#F7F2EA] text-xl mb-2">Ready to book your classroom slots?</h3>
-            <p className="font-body text-[#A89880] text-sm">Schedule a personal walkthrough on Golf Course Extension Road. Our facility manager confirms your timetable before any commitment.</p>
+            <p className="font-body text-[#A89880] text-sm">Schedule a personal walkthrough at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Our facility manager confirms your timetable before any commitment.</p>
           </div>
           <Link
             to="/contact#enquiry-form"

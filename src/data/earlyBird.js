@@ -2,7 +2,7 @@ import { supabase } from '../lib/supabaseClient.js';
 
 export const EARLY_BIRD_CONFIG = {
   tiers: [
-    { percent: 30, rate: 0.30, label: 'SUPER EARLY BIRD', validRange: '7–13 Dec 2026', promoCode: 'EARLYBIRD30' },
+    { percent: 30, rate: 0.30, label: 'SUPER EARLY BIRD', validRange: '5–13 Dec 2026', promoCode: 'EARLYBIRD30' },
     { percent: 25, rate: 0.25, label: 'EARLY BIRD', validRange: '14–20 Dec 2026', promoCode: 'EARLYBIRD25' },
   ],
   terms: 'Replaces package discount.',
@@ -14,7 +14,7 @@ const STORAGE_KEY_PREVIEW_ENABLED = 'ms_early_bird_preview_enabled';
 export function getActiveOfferTier(date = new Date()) {
   const d = new Date(date);
   if (d.getFullYear() !== 2026 || d.getMonth() !== 11) return null;
-  if (d.getDate() >= 7 && d.getDate() <= 13) return EARLY_BIRD_CONFIG.tiers[0];
+  if (d.getDate() >= 5 && d.getDate() <= 13) return EARLY_BIRD_CONFIG.tiers[0];
   if (d.getDate() >= 14 && d.getDate() <= 20) return EARLY_BIRD_CONFIG.tiers[1];
   return null;
 }

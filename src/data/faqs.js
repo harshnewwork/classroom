@@ -61,7 +61,7 @@ export const FAQS = [
     id: 'parking',
     category: 'Location & Access',
     question: 'Is parking available for students and educators?',
-    answer: 'Yes, convenient vehicle parking is available within the mall complex for both educators and visiting students/parents, ensuring seamless drop-offs and pick-ups on Golf Course Extension Road.',
+    answer: 'Yes, convenient vehicle parking is available within the mall complex for both educators and visiting students/parents, ensuring seamless drop-offs and pick-ups at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram.',
   },
   {
     id: 'student-acquisition',

@@ -61,7 +61,7 @@ const programClusters = [
     title: 'Test Prep Coaching (IELTS, TOEFL & Competitive Exams)',
     icon: GraduationCap,
     badge: 'Morning & Weekend Slots',
-    desc: 'Host your IELTS, TOEFL, GRE, or competitive test-prep classes in an environment optimized for mock testing and intensive focus. Each cabin offers wide-format presentation displays for listening and reading comprehension modules, high-speed optical Wi-Fi for digital test platforms, and quiet acoustic insulation to simulate actual examination center conditions on Golf Course Extension Road.',
+    desc: 'Host your IELTS, TOEFL, GRE, or competitive test-prep classes in an environment optimized for mock testing and intensive focus. Each cabin offers wide-format presentation displays for listening and reading comprehension modules, high-speed optical Wi-Fi for digital test platforms, and quiet acoustic insulation to simulate actual examination center conditions at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram.',
     keywords: ['IELTS coaching space for rent Gurugram', 'TOEFL coaching room Gurugram', 'Test-prep institute space'],
   },
   {
@@ -116,7 +116,7 @@ export function EducatorsPage() {
       <PageHero
         label="For Educators & Coaches"
         title="Built for Every Kind of Educator"
-        subtitle="Mentors Studio is purpose-built for independent tutors, test-prep coaches, corporate trainers, and subject teachers who value a professional academic environment on Golf Course Extension Road, Sector 57, Gurugram — without the operational overhead of running a personal center."
+        subtitle="Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram is purpose-built for independent tutors, test-prep coaches, corporate trainers, and subject teachers who value a professional academic environment — without the operational overhead of running a personal center."
         image="/images/studio-classroom-01.png"
         cta={{ label: 'Book Your Teaching Space', to: '#booking' }}
       />
@@ -227,7 +227,7 @@ export function EducatorsPage() {
         <AnimatedSection className="mb-8">
           <SectionLabel>House Rules</SectionLabel>
           <h2 className="font-display font-bold text-[#F7F2EA] text-2xl">What's permitted — and what isn't</h2>
-          <p className="font-body text-[#A89880] text-sm mt-2 max-w-xl">These rules preserve a disciplined, premium learning atmosphere across all 9 cabins.</p>
+          <p className="font-body text-[#A89880] text-sm mt-2 max-w-xl">These rules preserve a disciplined, premium learning atmosphere across all 7 cabins and 4 open areas.</p>
         </AnimatedSection>
 
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

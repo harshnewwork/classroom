@@ -74,7 +74,7 @@ export function LoadingScreen({ onComplete }) {
             {/* Location */}
             <p className="font-body text-[11px] tracking-wide text-[#EADCC8]/80 flex items-center gap-1.5 justify-center mb-6">
               <MapPin size={12} className="text-[#C9A96B]" />
-              Golf Course Extension Road, Gurugram
+              Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram
             </p>
 
             {/* Animated Loading Bar */}

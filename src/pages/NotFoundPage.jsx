@@ -34,7 +34,7 @@ export function NotFoundPage() {
                 Return to Homepage
               </h3>
               <p className="font-body text-[#7A6A50] text-sm mt-1 font-light">
-                Discover our managed teaching facility on Golf Course Extension Road, Sector 57.
+                Discover our managed teaching facility at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram.
               </p>
             </div>
           </Link>
@@ -51,7 +51,7 @@ export function NotFoundPage() {
                 Browse Teaching Cabins
               </h3>
               <p className="font-body text-[#7A6A50] text-sm mt-1 font-light">
-                Explore all 9 cabins (4–30 seats), photos, seating configurations, and tech setups.
+                Explore all 7 cabins and 4 open areas (4–30 seats), photos, seating configurations, and tech setups.
               </p>
             </div>
           </Link>

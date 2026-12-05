@@ -18,7 +18,7 @@ export const siteConfig = {
   tagline: 'You Bring the Knowledge. We Provide the Space.',
   brandTagline: 'Learn · Create · Grow',
   description:
-    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 9 air-conditioned cabins from 4 to 30 seats at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages.',
+    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 7 air-conditioned cabins and 4 open areas from 4 to 30 seats at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages.',
 
   // NAP (Name, Address, Phone) & Contact
   contact: {
@@ -31,7 +31,7 @@ export const siteConfig = {
       floorUnit: 'Unit 204, Second Floor',
       mallName: 'Vensej Mall',
       display: 'Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram',
-      street: 'Unit 204, Second Floor, Vensej Mall, Sector 57, Golf Course Extension Road',
+      street: 'Unit 204, Second Floor, Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram',
       locality: 'Sector 57, Golf Course Extension Road',
       city: 'Gurugram',
       region: 'Haryana',

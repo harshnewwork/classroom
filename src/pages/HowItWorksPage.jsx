@@ -26,7 +26,7 @@ const steps = [
     num: '02',
     title: 'Visit & Choose',
     tagline: 'Explore the space and select your cabin.',
-    desc: 'Visit Mentors Studio on Golf Course Extension Road, Sector 57, Gurugram. Tour all 9 cabins, test the digital displays, and select the room that fits your style.',
+    desc: 'Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Tour all 7 cabins and 4 open areas, test the digital displays, and select the space that fits your style.',
     details: [
       'Inspect classroom layouts and ergonomic furniture',
       'Test display screens and high-speed Wi-Fi',
@@ -82,7 +82,7 @@ export function HowItWorksPage() {
       <PageHero
         label="Booking Process"
         title="From Booking to Teaching — How It Works"
-        subtitle="Four clear steps from enquiry to your first class on Golf Course Extension Road, Sector 57, Gurugram. Simple process, transparent packages, and monthly billing based on student collections."
+        subtitle="Four clear steps from enquiry to your first class at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Simple process, transparent packages, and monthly billing based on student collections."
         image="/images/terrace-balcony.png"
         cta={{ label: 'Start Your Enquiry', to: '/contact#enquiry-form' }}
       />
