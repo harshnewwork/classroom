@@ -10,6 +10,27 @@ export const EARLY_BIRD_CONFIG = {
 
 const STORAGE_KEY_ADMIN_ENABLED = 'ms_early_bird_admin_enabled';
 const STORAGE_KEY_PREVIEW_ENABLED = 'ms_early_bird_preview_enabled';
+let sharedAdminEnabled = null;
+let sharedPreviewEnabled = null;
+
+function saveLocalSettings(enabled, preview) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(STORAGE_KEY_ADMIN_ENABLED, enabled ? 'true' : 'false');
+    localStorage.setItem(STORAGE_KEY_PREVIEW_ENABLED, preview ? 'true' : 'false');
+  } catch { /* ignore storage restrictions */ }
+}
+
+function applySettings(enabled, preview) {
+  sharedAdminEnabled = Boolean(enabled);
+  sharedPreviewEnabled = Boolean(preview);
+  saveLocalSettings(sharedAdminEnabled, sharedPreviewEnabled);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('ms-offer-mode-changed', {
+      detail: { enabled: sharedAdminEnabled, preview: sharedPreviewEnabled },
+    }));
+  }
+}
 
 export function getActiveOfferTier(date = new Date()) {
   const d = new Date(date);
@@ -20,21 +41,30 @@ export function getActiveOfferTier(date = new Date()) {
 }
 
 export function isEarlyBirdAdminEnabled() {
+  if (sharedAdminEnabled !== null) return sharedAdminEnabled;
   if (typeof window === 'undefined') return true;
   try { return localStorage.getItem(STORAGE_KEY_ADMIN_ENABLED) !== 'false'; } catch { return true; }
 }
 
 export function isEarlyBirdPreviewEnabled() {
+  if (sharedPreviewEnabled !== null) return sharedPreviewEnabled;
   if (typeof window === 'undefined') return false;
   try { return localStorage.getItem(STORAGE_KEY_PREVIEW_ENABLED) === 'true'; } catch { return false; }
 }
 
-export function setEarlyBirdPreviewEnabled(enabled) {
+export async function setEarlyBirdPreviewEnabled(enabled, userEmail = 'admin') {
   const boolVal = Boolean(enabled);
-  if (typeof window !== 'undefined') {
-    try { localStorage.setItem(STORAGE_KEY_PREVIEW_ENABLED, boolVal ? 'true' : 'false'); } catch { /* ignore */ }
-    window.dispatchEvent(new CustomEvent('ms-offer-mode-changed', { detail: { preview: boolVal } }));
+  const adminEnabled = isEarlyBirdAdminEnabled();
+  if (supabase) {
+    const { error } = await supabase.from('site_settings').upsert({
+      key: 'early_bird_offer',
+      value: { enabled: adminEnabled, preview: boolVal },
+      updated_at: new Date().toISOString(),
+      updated_by: userEmail,
+    }, { onConflict: 'key' });
+    if (error) throw error;
   }
+  applySettings(adminEnabled, boolVal);
   return boolVal;
 }
 
@@ -62,14 +92,29 @@ export function getOfferDateStatus() {
 
 export async function setEarlyBirdAdminEnabled(enabled, userEmail = 'admin') {
   const boolVal = Boolean(enabled);
-  if (typeof window !== 'undefined') {
-    try { localStorage.setItem(STORAGE_KEY_ADMIN_ENABLED, boolVal ? 'true' : 'false'); } catch { /* ignore */ }
-    window.dispatchEvent(new CustomEvent('ms-offer-mode-changed', { detail: { enabled: boolVal } }));
-  }
+  const preview = isEarlyBirdPreviewEnabled();
   if (supabase) {
-    try { await supabase.from('site_settings').upsert({ key: 'early_bird_offer', value: { enabled: boolVal }, updated_at: new Date().toISOString(), updated_by: userEmail }, { onConflict: 'key' }); } catch { /* local setting remains authoritative offline */ }
+    const { error } = await supabase.from('site_settings').upsert({
+      key: 'early_bird_offer',
+      value: { enabled: boolVal, preview },
+      updated_at: new Date().toISOString(),
+      updated_by: userEmail,
+    }, { onConflict: 'key' });
+    if (error) throw error;
   }
+  applySettings(boolVal, preview);
   return boolVal;
 }
 
-export async function fetchEarlyBirdAdminSetting() { return isEarlyBirdAdminEnabled(); }
+export async function fetchEarlyBirdAdminSetting() {
+  if (!supabase) return { enabled: isEarlyBirdAdminEnabled(), preview: isEarlyBirdPreviewEnabled() };
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('value')
+    .eq('key', 'early_bird_offer')
+    .maybeSingle();
+  if (error) throw error;
+  const settings = data?.value || { enabled: true, preview: false };
+  applySettings(settings.enabled !== false, settings.preview === true);
+  return { enabled: isEarlyBirdAdminEnabled(), preview: isEarlyBirdPreviewEnabled() };
+}

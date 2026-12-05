@@ -30,8 +30,20 @@ export function AppContent() {
   const location = useLocation();
 
   useEffect(() => {
-    fetchEarlyBirdAdminSetting();
+    fetchEarlyBirdAdminSetting().catch(() => {});
     initAnalytics();
+  }, []);
+  useEffect(() => {
+    const syncOfferSetting = () => fetchEarlyBirdAdminSetting().catch(() => {});
+    const interval = window.setInterval(syncOfferSetting, 10000);
+    const handleVisibility = () => { if (document.visibilityState === 'visible') syncOfferSetting(); };
+    window.addEventListener('focus', syncOfferSetting);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', syncOfferSetting);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, []);
   useEffect(() => {
     trackPageView(location.pathname);

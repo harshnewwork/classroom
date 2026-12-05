@@ -52,15 +52,17 @@ export function AdminDashboard({ user, onSignOut }) {
   }, []);
 
   useEffect(() => {
-    fetchEarlyBirdAdminSetting().then((val) => {
-      if (typeof val === 'boolean') {
-        setEarlyBirdActive(val);
-      }
-    });
+    fetchEarlyBirdAdminSetting().then((settings) => {
+      setEarlyBirdActive(settings.enabled);
+      setEarlyBirdPreview(settings.preview);
+    }).catch(() => {});
 
     const handler = (e) => {
       if (typeof e.detail?.enabled === 'boolean') {
         setEarlyBirdActive(e.detail.enabled);
+      }
+      if (typeof e.detail?.preview === 'boolean') {
+        setEarlyBirdPreview(e.detail.preview);
       }
     };
     window.addEventListener('ms-offer-mode-changed', handler);
@@ -100,9 +102,16 @@ export function AdminDashboard({ user, onSignOut }) {
   const handleToggleEarlyBird = async () => {
     if (!offerStatus.tier && earlyBirdActive) {
       const nextPreview = !earlyBirdPreview;
-      setEarlyBirdPreviewEnabled(nextPreview);
-      setEarlyBirdPreview(nextPreview);
-      showToast(nextPreview ? '✓ Early Bird preview is now visible across the site.' : '✓ Early Bird preview is now hidden.', 'success');
+      setEarlyBirdSaving(true);
+      try {
+        await setEarlyBirdPreviewEnabled(nextPreview, user?.email);
+        setEarlyBirdPreview(nextPreview);
+        showToast(nextPreview ? '✓ Early Bird preview is now visible across devices.' : '✓ Early Bird preview is now hidden across devices.', 'success');
+      } catch {
+        showToast('Could not save the shared preview setting. Check database access.', 'error');
+      } finally {
+        setEarlyBirdSaving(false);
+      }
       return;
     }
     const nextState = !earlyBirdActive;
