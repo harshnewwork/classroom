@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { createClient } from '@supabase/supabase-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +17,7 @@ const routes = [
   '/how-it-works',
   '/pricing',
   '/educators',
+  '/blog',
   '/contact',
   '/faq',
   '/404',
@@ -23,6 +25,37 @@ const routes = [
 
 async function prerender() {
   console.log('\n🚀 Starting SEO Prerendering Pipeline...');
+
+  // Build scripts do not inherit Vite's .env loading, so read only the two
+  // public build variables here (process environment takes precedence).
+  const envPath = path.resolve(rootDir, '.env');
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      const match = line.match(/^\s*(?:export\s+)?(VITE_SUPABASE_URL|VITE_SUPABASE_ANON_KEY)\s*=\s*(.*)\s*$/);
+      if (match && !process.env[match[1]]) {
+        process.env[match[1]] = match[2].replace(/^(['"])(.*)\1$/, '$2');
+      }
+    }
+  }
+
+  let blogPosts = [];
+  const supabaseUrl = process.env.VITE_SUPABASE_URL;
+  const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('your-project-id') && !supabaseUrl.includes('placeholder')) {
+    try {
+      const supabase = createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+      const { data, error } = await supabase.from('blog_posts').select('*').eq('status', 'published').order('published_at', { ascending: false });
+      if (error) throw error;
+      blogPosts = data || [];
+      routes.push(...blogPosts.map((post) => `/blog/${post.slug}`));
+      console.log(`📰 Loaded ${blogPosts.length} published blog post(s) for prerendering.`);
+    } catch (error) {
+      console.warn(`⚠️ Could not load blog posts for prerendering: ${error.message}`);
+      console.warn('   Continuing with static routes; published posts still work through the SPA.');
+    }
+  } else {
+    console.warn('⚠️ Supabase build credentials are unavailable; prerendering static routes only.');
+  }
 
   // 1. Build the SSR bundle
   console.log('📦 Building SSR entry point...');
@@ -47,7 +80,7 @@ async function prerender() {
 
   for (const route of routes) {
     const helmetContext = {};
-    const { html } = render(route, helmetContext);
+    const { html } = render(route, helmetContext, blogPosts);
 
     // In React 19, document metadata tags are hoisted to the front of renderToString output
     // Find where the visual application markup begins (cursor, header, main, nav, section, etc.)

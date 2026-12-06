@@ -1,0 +1,16 @@
+.blog-markdown { color: #3E2F1F; font-size: 1.05rem; line-height: 1.85; overflow-wrap: anywhere; }
+.blog-markdown > :first-child { margin-top: 0; }
+.blog-markdown h1, .blog-markdown h2, .blog-markdown h3, .blog-markdown h4 { color: #1A1A1A; font-family: Georgia, serif; font-weight: 700; line-height: 1.25; margin: 2.1em 0 0.7em; }
+.blog-markdown h1 { font-size: 2.1rem; }
+.blog-markdown h2 { font-size: 1.7rem; }
+.blog-markdown h3 { font-size: 1.35rem; }
+.blog-markdown p, .blog-markdown ul, .blog-markdown ol, .blog-markdown blockquote, .blog-markdown pre { margin: 1.1em 0; }
+.blog-markdown ul, .blog-markdown ol { padding-left: 1.5rem; }
+.blog-markdown ul { list-style: disc; }
+.blog-markdown ol { list-style: decimal; }
+.blog-markdown a { color: #8B6914; text-decoration: underline; text-underline-offset: 3px; }
+.blog-markdown blockquote { border-left: 3px solid #C9A96B; padding-left: 1rem; color: #7A6A50; font-style: italic; }
+.blog-markdown code { border-radius: 3px; background: #EADCC8; padding: 0.15em 0.35em; font-size: 0.9em; }
+.blog-markdown pre { overflow-x: auto; border: 1px solid #DDD0B8; background: #FAF6F0; padding: 1rem; }
+.blog-markdown pre code { background: transparent; padding: 0; }
+.blog-markdown img { max-width: 100%; height: auto; }

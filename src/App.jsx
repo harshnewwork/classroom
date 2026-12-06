@@ -19,6 +19,8 @@ import { PricingPage }      from './pages/PricingPage';
 import { EducatorsPage }    from './pages/EducatorsPage';
 import { ContactPage }      from './pages/ContactPage';
 import { FAQPage }          from './pages/FAQPage';
+import { BlogPage }         from './pages/BlogPage';
+import { BlogPostPage }     from './pages/BlogPostPage';
 import { NotFoundPage }     from './pages/NotFoundPage';
 import { ADMIN_ROUTE }      from './admin/constants';
 
@@ -26,7 +28,7 @@ const AdminPage = lazy(() =>
   import('./admin/AdminPage').then((module) => ({ default: module.AdminPage }))
 );
 
-export function AppContent() {
+export function AppContent({ initialBlogPosts }) {
   const location = useLocation();
 
   useEffect(() => {
@@ -82,6 +84,8 @@ export function AppContent() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/pricing"      element={<PricingPage />} />
           <Route path="/educators"    element={<EducatorsPage />} />
+          <Route path="/blog"         element={<BlogPage initialPosts={initialBlogPosts} />} />
+          <Route path="/blog/:slug"   element={<BlogPostPage initialPosts={initialBlogPosts} />} />
           <Route path="/contact"      element={<ContactPage />} />
           <Route path="/faq"          element={<FAQPage />} />
           {/* Real 404 handler with navigation back */}

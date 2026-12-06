@@ -117,3 +117,33 @@ export function getBreadcrumbSchema(items) {
     }),
   };
 }
+
+/** Generates BlogPosting structured data for public blog articles. */
+export function getBlogPostingSchema(post) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.meta_description || post.excerpt || '',
+    ...(post.cover_image_url ? { image: post.cover_image_url } : {}),
+    author: {
+      '@type': 'Organization',
+      name: post.author_name || siteConfig.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+      },
+    },
+    datePublished: post.published_at,
+    dateModified: post.updated_at,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${siteConfig.siteUrl}/blog/${post.slug}`,
+    },
+    keywords: (post.keywords || []).join(', '),
+  };
+}

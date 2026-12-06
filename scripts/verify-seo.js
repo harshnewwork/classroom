@@ -7,6 +7,7 @@ const routes = [
   { file: 'dist/how-it-works/index.html', route: '/how-it-works' },
   { file: 'dist/pricing/index.html', route: '/pricing' },
   { file: 'dist/educators/index.html', route: '/educators' },
+  { file: 'dist/blog/index.html', route: '/blog' },
   { file: 'dist/contact/index.html', route: '/contact' },
   { file: 'dist/faq/index.html', route: '/faq' },
   { file: 'dist/404.html', route: '/404' }

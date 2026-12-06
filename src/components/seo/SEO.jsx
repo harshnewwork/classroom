@@ -21,6 +21,7 @@ export function SEO({
   ogImage = siteConfig.ogImage,
   schema = null,
   breadcrumbs = null,
+  keywords = [],
 }) {
   const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
   const canonicalUrl = cleanPath === '/' ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${cleanPath}`;
@@ -45,6 +46,7 @@ export function SEO({
       <title>{title}</title>
       <meta name="title" content={title} />
       <meta name="description" content={description} />
+      {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
       <link rel="canonical" href={canonicalUrl} />
 
       {/* Open Graph / Facebook */}

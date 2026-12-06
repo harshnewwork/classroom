@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { AdminHistoryModal } from './AdminHistoryModal';
 import { AdminEnquiries } from './AdminEnquiries';
 import { AdminRoomAvailability } from './AdminRoomAvailability';
+import { AdminBlog } from './AdminBlog';
 import { cabins } from '../data/cabins';
 import { NavLogo } from '../components/ui/Logo';
 import {
@@ -23,10 +24,11 @@ import {
   CheckCircle2,
   Inbox,
   Percent,
+  BookOpen,
 } from 'lucide-react';
 
 export function AdminDashboard({ user, onSignOut }) {
-  const [activeTab, setActiveTab] = useState('rooms'); // 'rooms' | 'enquiries'
+  const [activeTab, setActiveTab] = useState('rooms'); // 'rooms' | 'enquiries' | 'blog'
   const [newEnquiriesCount, setNewEnquiriesCount] = useState(0);
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -378,6 +380,18 @@ export function AdminDashboard({ user, onSignOut }) {
                 </span>
               )}
             </button>
+
+            <button
+              onClick={() => setActiveTab('blog')}
+              className={`py-3 px-3 sm:px-4 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+                activeTab === 'blog'
+                  ? 'border-[#C9A96B] text-[#1A1A1A] bg-[#F7F2EA] font-display font-bold'
+                  : 'border-transparent text-[#7A6A50] hover:text-[#1A1A1A] hover:bg-[#F7F2EA]/60'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 text-[#C9A96B]" />
+              <span className="tracking-wide">Blog</span>
+            </button>
           </div>
 
           {/* Right: Early Bird Offer Control Toggle */}
@@ -440,7 +454,9 @@ export function AdminDashboard({ user, onSignOut }) {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
-        {activeTab === 'enquiries' ? (
+        {activeTab === 'blog' ? (
+          <AdminBlog showToast={showToast} />
+        ) : activeTab === 'enquiries' ? (
           <AdminEnquiries
             rooms={rooms}
             user={user}
