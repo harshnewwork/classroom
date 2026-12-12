@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
 import { ArrowLeft, BookOpen, ImagePlus, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import BlogEditor from './BlogEditor';
+import BlogPostView from '../components/blog/BlogPostView';
 
 const blankPost = () => ({
   title: '', slug: '', excerpt: '', content: '', cover_image_url: '', cover_image_alt: '',
@@ -29,6 +29,7 @@ export function AdminBlog({ showToast }) {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [viewMode, setViewMode] = useState('edit');
   const [postId, setPostId] = useState(null);
   const [slugTouched, setSlugTouched] = useState(false);
   const [form, setForm] = useState(blankPost);
@@ -56,32 +57,42 @@ export function AdminBlog({ showToast }) {
   }, [showToast]);
 
   const setField = (name, value) => setForm((current) => ({ ...current, [name]: value }));
-  const openNew = () => { setPostId(null); setForm(blankPost()); setSlugTouched(false); setEditorOpen(true); };
+  const openNew = () => { setPostId(null); setForm(blankPost()); setSlugTouched(false); setViewMode('edit'); setEditorOpen(true); };
   const openEdit = (post) => {
     setPostId(post.id);
     setForm({ ...blankPost(), ...post, tags: (post.tags || []).join(', '), keywords: (post.keywords || []).join(', ') });
     setSlugTouched(true);
+    setViewMode('edit');
     setEditorOpen(true);
+  };
+
+  const uploadImageToSupabase = async (file) => {
+    if (!file.type.startsWith('image/')) { showToast('Choose an image file.', 'error'); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast('Images must be 5 MB or smaller.', 'error'); return; }
+    if (!supabase) { showToast('Supabase is not configured.', 'error'); return; }
+    setUploading(true);
+    try {
+      const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
+      const objectPath = `${crypto.randomUUID()}-${safeName}`;
+      const { error } = await supabase.storage.from('blog-images').upload(objectPath, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      const { data } = supabase.storage.from('blog-images').getPublicUrl(objectPath);
+      showToast('Image uploaded.');
+      return data.publicUrl;
+    } catch (error) {
+      showToast(error.message || 'Image upload failed.', 'error');
+      return null;
+    } finally {
+      setUploading(false);
+    }
   };
 
   const uploadCover = async (event) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    if (!file.type.startsWith('image/')) { showToast('Choose an image file.', 'error'); return; }
-    if (file.size > 5 * 1024 * 1024) { showToast('Cover images must be 5 MB or smaller.', 'error'); return; }
-    if (!supabase) { showToast('Supabase is not configured.', 'error'); return; }
-    setUploading(true);
-    const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
-    const objectPath = `${crypto.randomUUID()}-${safeName}`;
-    const { error } = await supabase.storage.from('blog-images').upload(objectPath, file, { contentType: file.type, upsert: false });
-    if (error) showToast(error.message || 'Image upload failed.', 'error');
-    else {
-      const { data } = supabase.storage.from('blog-images').getPublicUrl(objectPath);
-      setField('cover_image_url', data.publicUrl);
-      showToast('Cover image uploaded.');
-    }
-    setUploading(false);
+    const url = await uploadImageToSupabase(file);
+    if (url) setField('cover_image_url', url);
   };
 
   const savePost = async (event) => {
@@ -89,7 +100,8 @@ export function AdminBlog({ showToast }) {
     if (!supabase) { showToast('Supabase is not configured.', 'error'); return; }
     const slug = slugify(form.slug);
     if (!slug) { showToast('Add a title and URL slug before saving.', 'error'); return; }
-    if (!form.title.trim() || !form.content.trim()) { showToast('Title and Markdown content are required.', 'error'); return; }
+    const contentText = form.content.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+    if (!form.title.trim() || (!contentText && !/<img\b/i.test(form.content))) { showToast('Title and post content are required.', 'error'); return; }
     setSaving(true);
     try {
       const previous = posts.find((post) => post.id === postId);
@@ -131,7 +143,8 @@ export function AdminBlog({ showToast }) {
   };
 
   const keyword = form.focus_keyword || '';
-  const firstHundredWords = useMemo(() => (form.content || '').split(/\s+/).slice(0, 100).join(' '), [form.content]);
+  const firstHundredWords = useMemo(() => (form.content || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').split(/\s+/).slice(0, 100).join(' '), [form.content]);
+  const previewPost = { ...form, published_at: form.published_at || (form.status === 'published' ? new Date().toISOString() : null) };
 
   if (editorOpen) return (
     <form onSubmit={savePost} className="space-y-6">
@@ -155,7 +168,18 @@ export function AdminBlog({ showToast }) {
           <div className="mt-3"><label className={labelClass}>Cover image alt text</label><input className={inputClass} value={form.cover_image_alt || ''} onChange={(e) => setField('cover_image_alt', e.target.value)} /></div>
         </div>
         <div><label className={labelClass}>Excerpt <span className="normal-case tracking-normal">({(form.excerpt || '').length}/200)</span></label><textarea className={inputClass} rows="3" maxLength="300" value={form.excerpt} onChange={(e) => setField('excerpt', e.target.value)} placeholder="A short summary for the blog listing." /></div>
-        <div><label className={labelClass}>Post content (Markdown) *</label><div data-color-mode="light"><MDEditor value={form.content} onChange={(value) => setField('content', value || '')} height={420} preview="live" /></div></div>
+        <div>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <label className={labelClass + ' mb-0'}>Post content *</label>
+            <div className="inline-flex rounded-sm border border-[#DDD0B8] bg-white p-1" role="tablist" aria-label="Post content view">
+              <button type="button" role="tab" aria-selected={viewMode === 'edit'} onClick={() => setViewMode('edit')} className={`rounded-sm px-3 py-1.5 text-xs font-semibold ${viewMode === 'edit' ? 'bg-[#1A1A1A] text-white' : 'text-[#5A4A2A] hover:bg-[#FAF6F0]'}`}>Edit</button>
+              <button type="button" role="tab" aria-selected={viewMode === 'preview'} onClick={() => setViewMode('preview')} className={`rounded-sm px-3 py-1.5 text-xs font-semibold ${viewMode === 'preview' ? 'bg-[#1A1A1A] text-white' : 'text-[#5A4A2A] hover:bg-[#FAF6F0]'}`}>Preview</button>
+            </div>
+          </div>
+          {viewMode === 'edit'
+            ? <BlogEditor content={form.content} onChange={(html) => setField('content', html)} onImageUpload={uploadImageToSupabase} />
+            : <div className="overflow-hidden rounded-sm border border-[#DDD0B8] bg-warm-stone"><BlogPostView post={previewPost} /></div>}
+        </div>
       </section>
 
       <section className="space-y-4 rounded-sm border border-[#DDD0B8] bg-[#FAF6F0] p-4 sm:p-6">

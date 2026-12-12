@@ -1,0 +1,19 @@
+.blog-content { color: #3E2F1F; font-size: 1.05rem; line-height: 1.85; overflow-wrap: anywhere; }
+.blog-content > :first-child { margin-top: 0; }
+.blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4 { color: #1A1A1A; font-family: Georgia, serif; font-weight: 700; line-height: 1.25; margin: 2.1em 0 0.7em; }
+.blog-content h1 { font-size: 2.1rem; }
+.blog-content h2 { font-size: 1.7rem; }
+.blog-content h3 { font-size: 1.35rem; }
+.blog-content p, .blog-content ul, .blog-content ol, .blog-content blockquote, .blog-content pre { margin: 1.1em 0; }
+.blog-content ul, .blog-content ol { padding-left: 1.5rem; }
+.blog-content ul { list-style: disc; }
+.blog-content ol { list-style: decimal; }
+.blog-content a { color: #8B6914; text-decoration: underline; text-underline-offset: 3px; }
+.blog-content blockquote { border-left: 3px solid #C9A96B; padding-left: 1rem; color: #7A6A50; font-style: italic; }
+.blog-content code { border-radius: 3px; background: #EADCC8; padding: 0.15em 0.35em; font-size: 0.9em; }
+.blog-content pre { overflow-x: auto; border: 1px solid #DDD0B8; background: #FAF6F0; padding: 1rem; }
+.blog-content pre code { background: transparent; padding: 0; }
+.blog-content img { max-width: 100%; height: auto; }
+.blog-content .ProseMirror { min-height: 420px; outline: none; }
+.blog-content .ProseMirror p.is-editor-empty:first-child::before { color: #9A8A70; content: attr(data-placeholder); float: left; height: 0; pointer-events: none; }
+.blog-content .ProseMirror > :first-child { margin-top: 0; }
