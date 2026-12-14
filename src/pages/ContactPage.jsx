@@ -43,7 +43,7 @@ const cabinOpts = [
   '4 seats (Cabin A/B)',
   '8 seats (Cabin C/D)',
   '12 seats (Cabin E/F)',
-  '30 seats (Cabin G)',
+  '26 seats (Cabin G)',
   'Open Seating (10 seats)',
   'Art & Craft (16 seats)',
   'Botany (20 seats)',
@@ -248,8 +248,8 @@ export function ContactPage() {
   return (
     <div className="bg-premium-dark min-h-screen">
       <SEO
-        title="Contact & Location | Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram"
-        description="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
+        title="Get in Touch | Find Your Ideal Teaching Space in Gurgaon"
+        description="Contact Mentors Studio at The Vensej Mall, Sector 57, Gurgaon, for classroom rental enquiries, pricing, availability and bookings. Call +91 99900 35859 today."
         canonicalPath="/contact"
         schema={getLocalBusinessSchema()}
         breadcrumbs={[{ name: 'Contact & Location', path: '/contact' }]}
@@ -259,7 +259,7 @@ export function ContactPage() {
         label="Contact & Location"
         title="The Right Space for Every Teaching Ambition."
         subtitle="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
-        image="/images/reception-lobby.png"
+        image="/images/reception-lobby.webp"
         cta={{ label: 'Send an Enquiry', to: '#enquiry-form' }}
       />
 

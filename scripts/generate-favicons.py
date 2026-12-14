@@ -1,7 +1,7 @@
 import base64
 from PIL import Image, ImageDraw
 
-mono = Image.open('public/brand/logo-monogram.png').convert('RGBA')
+mono = Image.open('public/brand/logo-monogram.webp').convert('RGBA')
 
 def create_card(size, corner_radius, padding):
     card = Image.new('RGBA', (size, size), (0, 0, 0, 0))
@@ -41,12 +41,12 @@ apple_icon = create_card(180, 36, 24)
 apple_icon.save('public/apple-touch-icon.png')
 
 # 4. Vector SVG Favicon with embedded high-res brand monogram
-with open('public/brand/logo-monogram.png', 'rb') as f:
+with open('public/brand/logo-monogram.webp', 'rb') as f:
     b64 = base64.b64encode(f.read()).decode('utf-8')
 
 svg_content = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <rect x="3" y="3" width="122" height="122" rx="24" fill="#F7F2EA" stroke="#C9A96B" stroke-width="4"/>
-  <image href="data:image/png;base64,{b64}" x="16" y="16" width="96" height="96" preserveAspectRatio="xMidYMid meet"/>
+  <image href="data:image/webp;base64,{b64}" x="16" y="16" width="96" height="96" preserveAspectRatio="xMidYMid meet"/>
 </svg>
 '''
 

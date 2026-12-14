@@ -17,38 +17,44 @@ const facilities = [
     icon: Sofa,
     title: 'Furnished Classrooms',
     desc: 'Ready-to-use, air-conditioned teaching cabins with ergonomic seating and magnetic whiteboards.',
-    image: '/images/studio-classroom-03.png',
+    alt: 'Furnished teaching cabin with seating and whiteboard at Mentors Studio',
+    image: '/images/studio-classroom-03.webp',
   },
   {
     icon: Monitor,
     title: 'Free Digital Screen in Every Cabin',
     desc: 'High-definition digital display screen and presentation laptop available in every room.',
-    image: '/images/studio-classroom-02.png',
+    alt: 'Teaching cabin with a digital display screen at Mentors Studio',
+    image: '/images/studio-classroom-02.webp',
   },
   {
     icon: Wifi,
     title: 'Electricity, Wi-Fi & Housekeeping',
     desc: 'Dual-band high-speed internet, 100% generator power backup, and fresh room resets between sessions.',
-    image: '/images/studio-classroom-05.png',
+    alt: 'Prepared classroom interior at Mentors Studio',
+    image: '/images/studio-classroom-05.webp',
     highlight: true,
   },
   {
     icon: UserCheck,
     title: 'Dedicated Manager & Maintenance Team',
     desc: 'Full-time on-site facility manager and IT technician present during all operating hours.',
-    image: '/images/reception-lobby.png',
+    alt: 'Reception lobby at Mentors Studio, Vensej Mall, Sector 57, Gurugram',
+    image: '/images/reception-lobby.webp',
   },
   {
     icon: Camera,
     title: 'CCTV Surveillance',
     desc: 'Continuous security monitoring across corridors and reception for complete student safety.',
-    image: '/images/reception-lobby.png',
+    alt: 'Reception and lobby area monitored as part of studio security',
+    image: '/images/reception-lobby.webp',
   },
   {
     icon: Printer,
     title: 'Printing & Scanning Services*',
     desc: 'High-speed printing, photocopying and scanning at the front desk for question papers and notes.',
-    image: '/images/facilities-lockers.png',
+    alt: 'Secure lockers available for educators at Mentors Studio',
+    image: '/images/facilities-lockers.webp',
   },
 ];
 
@@ -127,7 +133,9 @@ export function Facilities() {
                   >
                     <img
                       src={f.image}
-                      alt=""
+                      alt={f.alt}
+                      width={1600}
+                      height={902}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />

@@ -46,7 +46,7 @@ const cabinOptions = [
   '4 seats (Cabin A/B)',
   '8 seats (Cabin C/D)',
   '12 seats (Cabin E/F)',
-  '30 seats (Cabin G)',
+  '26 seats (Cabin G)',
   'Open Seating (10 seats)',
   'Art & Craft (16 seats)',
   'Botany (20 seats)',

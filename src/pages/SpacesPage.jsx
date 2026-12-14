@@ -21,7 +21,7 @@ const compareRows = [
   ['A & B', 'Standard', 4, 3, 750, 600],
   ['C & D', 'Standard', 8, 6, 1500, 1200],
   ['E & F', 'Large', 12, 10, 2500, 2000],
-  ['G', 'Seminar', 30, 24, 6000, 4800],
+  ['G', 'Seminar', 26, 21, 5250, 4200],
   ['Open Seating 1 & 2', 'Open Area', 10, 8, 2000, 1600],
   ['Art & Craft', 'Open Area', 16, 13, 3250, 2600],
   ['Botany', 'Open Area', 20, 16, 4000, 3200],
@@ -67,8 +67,8 @@ export function SpacesPage() {
   return (
     <div className="bg-warm-stone min-h-screen">
       <SEO
-        title="Classroom Cabins for Rent (4–30 Seats) | Mentors Studio, Gurugram"
-        description="7 furnished teaching cabins from 4 to 30 seats, plus two open seating areas, an Art & Craft area and a Botany area. AC, high-speed Wi-Fi and digital screens in every room."
+        title="Classroom Rental in Gurgaon (4–26 Seats) | Mentors Studio"
+        description="Explore furnished classroom spaces for rent in Gurgaon at Mentors Studio, with professional facilities and flexible seating for 4–26 people. Book now!"
         canonicalPath="/spaces"
         breadcrumbs={[{ name: 'Spaces', path: '/spaces' }]}
       />
@@ -76,8 +76,8 @@ export function SpacesPage() {
       <PageHero
         label="Our Spaces & Cabins"
         title="Find a Space That Fits Your Teaching Needs."
-        subtitle="Seven teaching cabins from 4 to 30 seats, plus two open seating areas, an Art & Craft area and a Botany area. Fully furnished with AC, high-speed Wi-Fi and digital screens."
-        image="/images/studio-classroom-08.png"
+        subtitle="Seven teaching cabins from 4 to 26 seats, plus two open seating areas, an Art & Craft area and a Botany area. Fully furnished with AC, high-speed Wi-Fi and digital screens."
+        image="/images/studio-classroom-08.webp"
         cta={{ label: 'Book a Space', to: '/contact#enquiry-form' }}
       />
 
@@ -86,7 +86,7 @@ export function SpacesPage() {
       {/* Stats */}
       <div className="bg-[#1A1A1A] border-b border-[#3A3228]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[['7','Teaching cabins'],['4','Open areas'],['120','Total seats'],['4–30','Seats per cabin']].map(([v, l]) => (
+          {[['7','Teaching cabins'],['4','Open areas'],['120','Total seats'],['4–26','Seats per cabin']].map(([v, l]) => (
             <div key={l} className="text-center">
               <p className="font-display font-bold text-[#D4B87A] text-3xl italic">{v}</p>
               <p className="font-mono text-[9.5px] text-[#EADCC8] mt-1 tracking-wider uppercase font-semibold">{l}</p>
@@ -105,7 +105,7 @@ export function SpacesPage() {
             </h2>
           </div>
           <p className="font-body text-[#3E2F1F] text-base leading-relaxed font-normal mb-6">
-            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 7 private cabins and 4 open areas, accommodating groups of 4–30 students.
+            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 7 private cabins and 4 open areas, accommodating groups of 4–26 students.
           </p>
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <Link to="/pricing" className="text-[#8B6914] hover:text-[#5C450C] font-bold inline-flex items-center gap-1.5 transition-colors">
@@ -245,6 +245,8 @@ export function SpacesPage() {
                     <img
                       src={selected.image}
                       alt={`${selected.name} — ${selected.capacity} seat air-conditioned teaching cabin on rent in Gurugram, Sector 57`}
+                      width={1600}
+                      height={902}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />

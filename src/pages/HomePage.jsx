@@ -20,8 +20,8 @@ export function HomePage() {
   return (
     <>
       <SEO
-        title="Classroom & Teaching Space for Rent in Gurugram | Mentors Studio"
-        description="Furnished, AC classrooms for rent at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages. Built for tutors, coaches & trainers."
+        title="Classroom for Rent in Gurgaon|Teaching Space| Mentors Studio"
+        description="Looking for a classroom for rent in Gurgaon? Mentors Studio offers furnished spaces at Vensej Mall, Sector 57, for tutors and coaches. Call +91 99900 35859."
         canonicalPath="/"
         schema={getLocalBusinessSchema()}
       />

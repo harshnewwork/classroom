@@ -8,49 +8,49 @@ const features = [
   {
     title: 'Ready-to-Use Classrooms',
     desc: 'Walk in and start teaching. Everything is set up, cleaned and ready.',
-    image: '/images/studio-classroom-02.png',
+    image: '/images/studio-classroom-02.webp',
     alt: 'Technology equipped classroom on rent in Gurugram with digital screen',
   },
   {
     title: 'Digital Teaching Technology',
     desc: 'In-cabin digital screens and presentation support in every cabin.',
-    image: '/images/studio-classroom-05.png',
+    image: '/images/studio-classroom-05.webp',
     alt: 'Interactive classroom with digital screen and modern teaching technology',
   },
   {
     title: 'High-Speed Wi-Fi',
     desc: 'Reliable, fast internet included. No bills, no setup.',
-    image: '/images/studio-classroom-08.png',
+    image: '/images/studio-classroom-08.webp',
     alt: 'Seminar teaching space with high-speed internet and uninterrupted connectivity',
   },
   {
     title: 'On-Site Manager & IT',
     desc: 'A manager handles the calendar and an IT technician handles the tech.',
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     alt: 'Reception lobby with on-site facility manager and IT support staff',
   },
   {
     title: 'Dedicated Lockers & Storage',
     desc: 'Safe on-site storage for your reference books, test papers, and teaching kits.',
-    image: '/images/facilities-lockers.png',
+    image: '/images/facilities-lockers.webp',
     alt: 'Front desk facility lockers and secure educator storage at Mentors Studio',
   },
   {
     title: 'Professional Infrastructure',
     desc: 'Air conditioning, 100% generator power backup, CCTV, and daily housekeeping.',
-    image: '/images/studio-classroom-06.png',
+    image: '/images/studio-classroom-06.webp',
     alt: 'Professional air-conditioned classroom cabin with standard furnished infrastructure',
   },
   {
     title: 'Operational Support',
     desc: 'You focus entirely on teaching. We handle everything else.',
-    image: '/images/terrace-balcony.png',
+    image: '/images/terrace-balcony.webp',
     alt: 'Full operational support and open terrace breakout spaces at Mentors Studio',
   },
   {
     title: 'Printing & Scanning Services',
     desc: 'Multiple sizes. Charged per page. No separate print shop needed.',
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     alt: 'Front desk administrative printing and scanning station for educator worksheets',
   },
 ];
@@ -170,13 +170,15 @@ export function Solution() {
         <AnimatedSection>
           <div className="grid grid-cols-3 gap-4">
             {[
-              { src: '/images/studio-classroom-08.png', alt: 'Spacious seminar hall with wall-mounted digital screen in Sector 57 Gurugram' },
-              { src: '/images/studio-classroom-05.png', alt: 'Furnished tuition and coaching classroom with interactive digital display' },
-              { src: '/images/studio-classroom-01.png', alt: 'Music teaching room with instruments and classroom seating' },
+              { src: '/images/studio-classroom-08.webp', alt: 'Spacious seminar hall with wall-mounted digital screen in Sector 57 Gurugram' },
+              { src: '/images/studio-classroom-05.webp', alt: 'Furnished tuition and coaching classroom with interactive digital display' },
+              { src: '/images/studio-classroom-01.webp', alt: 'Music teaching room with instruments and classroom seating' },
             ].map((img, i) => (
               <div key={i} className="overflow-hidden rounded-sm aspect-[4/3]">
                 <img
                   src={img.src} alt={img.alt}
+                  width={1600}
+                  height={902}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />

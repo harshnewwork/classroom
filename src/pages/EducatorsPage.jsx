@@ -107,8 +107,8 @@ export function EducatorsPage() {
   return (
     <div className="bg-premium-dark min-h-screen">
       <SEO
-        title="Classroom Rental for Tutors, Coaches & Trainers | Mentors Studio, Gurugram"
-        description="IELTS/TOEFL, spoken English, coding, Excel, AutoCAD, school tuition and more — teach your programme in a fully managed classroom in Gurugram."
+        title="Classroom Space for Tutors & Teaching space in Gurgaon"
+        description="Looking for a classroom space for rent in Gurgaon? Explore furnished spaces for tutors and coaches, with flexible schedules and professional facilities. Book today!"
         canonicalPath="/educators"
         breadcrumbs={[{ name: 'For Educators', path: '/educators' }]}
       />
@@ -117,7 +117,7 @@ export function EducatorsPage() {
         label="For Educators & Coaches"
         title="Built for Every Kind of Educator"
         subtitle="Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram is purpose-built for independent tutors, test-prep coaches, corporate trainers, and subject teachers who value a professional academic environment — without the operational overhead of running a personal center."
-        image="/images/studio-classroom-01.png"
+        image="/images/studio-classroom-01.webp"
         cta={{ label: 'Book Your Teaching Space', to: '#booking' }}
       />
 

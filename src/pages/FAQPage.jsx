@@ -35,8 +35,8 @@ export function FAQPage() {
   return (
     <div className="bg-warm-stone min-h-screen">
       <SEO
-        title="Frequently Asked Questions | Classroom Rental at Mentors Studio"
-        description="Clear answers about classroom rental costs, deposits, facilities, timings, and minimum seat billing at Mentors Studio in Sector 57, Gurugram."
+        title="Classroom Rental FAQs | Everything About Our Spaces"
+        description="Get answers to your questions about classroom rental, available spaces, seating options, pricing, booking and the facilities provided at Mentors Studio."
         canonicalPath="/faq"
         schema={getFAQSchema(FAQS)}
         breadcrumbs={[{ name: 'FAQ', path: '/faq' }]}
@@ -45,8 +45,8 @@ export function FAQPage() {
       <PageHero
         label="FAQ & Knowledge Base"
         title={<>Got Questions? <span className="text-gradient">We’ve Got Classrooms (and Answers).</span></>}
-        subtitle="Everything you need to know about classroom rental at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram before you walk in and teach — per-seat billing, 4–30 seat cabin specs, flexible timings, and 7-day access."
-        image="/images/studio-classroom-08.png"
+        subtitle="Everything you need to know about classroom rental at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram before you walk in and teach — per-seat billing, 4–26 seat cabin specs, flexible timings, and 7-day access."
+        image="/images/studio-classroom-08.webp"
         cta={{ label: 'Ask a Question', to: '/contact#enquiry-form' }}
       />
 
@@ -151,7 +151,7 @@ export function FAQPage() {
           <div className="p-6 bg-[#F7F2EA] border border-[#DDD0B8] rounded-sm">
             <h4 className="font-display font-semibold text-[#1A1A1A] text-base mb-2">Browse 7 Cabins &amp; 4 Open Areas</h4>
             <p className="font-body text-[#7A6A50] text-sm mb-4 font-light">
-              Explore photos, seat layouts, whiteboard setups, and display technology for 4 to 30-seat rooms.
+              Explore photos, seat layouts, whiteboard setups, and display technology for 4 to 26-seat rooms.
             </p>
             <Link to="/spaces" className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C9A96B] hover:text-[#3E2F1F] font-semibold">
               View All Spaces <ArrowRight size={12} />

@@ -16,10 +16,10 @@ const steps = [
     desc: 'Share your subject focus, batch size, and preferred days and times. Our manager will help identify the ideal cabin for your learners.',
     details: [
       'Share your subject and learner group (school or adult)',
-      'Specify your expected batch size (4 to 30 students)',
+      'Specify your expected batch size (4 to 26 students)',
       'Indicate preferred session timings and recurring days',
     ],
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     color: '#8B6914',
   },
   {
@@ -32,7 +32,7 @@ const steps = [
       'Test display screens and high-speed Wi-Fi',
       'Confirm room acoustics and air-conditioning comfort',
     ],
-    image: '/images/studio-classroom-02.png',
+    image: '/images/studio-classroom-02.webp',
     color: '#8B6914',
   },
   {
@@ -45,7 +45,7 @@ const steps = [
       'Guaranteed cabin reservation for every session',
       'Dedicated on-site manager and IT support assigned',
     ],
-    image: '/images/facilities-lockers.png',
+    image: '/images/facilities-lockers.webp',
     color: '#8B6914',
   },
   {
@@ -58,7 +58,7 @@ const steps = [
       'Collect your student tuition fees first during the month',
       'Transparent monthly billing with volume package savings',
     ],
-    image: '/images/studio-classroom-06.png',
+    image: '/images/studio-classroom-06.webp',
     color: '#8B6914',
   },
 ];
@@ -72,8 +72,8 @@ export function HowItWorksPage() {
   return (
     <div className="bg-warm-stone min-h-screen">
       <SEO
-        title="How Classroom Booking Works | Mentors Studio, Gurugram"
-        description="From enquiry to your first class in four steps — visit, confirm your slot, teach, then pay monthly. No paperwork or deposit to get started."
+        title="Rent a Classroom in Gurgaon | Easy Booking | Mentors Studio"
+        description="Rent a classroom at Mentors Studio in 4 simple steps. Share your requirements, visit the space, confirm your preferred schedule & get started with your classes."
         canonicalPath="/how-it-works"
         schema={getFAQSchema(bookingFaqs)}
         breadcrumbs={[{ name: 'How It Works', path: '/how-it-works' }]}
@@ -83,7 +83,7 @@ export function HowItWorksPage() {
         label="Booking Process"
         title="From Booking to Teaching — How It Works"
         subtitle="Four clear steps from enquiry to your first class at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Simple process, transparent packages, and monthly billing based on student collections."
-        image="/images/terrace-balcony.png"
+        image="/images/terrace-balcony.webp"
         cta={{ label: 'Start Your Enquiry', to: '/contact#enquiry-form' }}
       />
 
@@ -102,6 +102,8 @@ export function HowItWorksPage() {
                     <img
                       src={step.image}
                       alt={`${step.title} — Step ${step.num} of classroom booking at Mentors Studio Gurugram`}
+                      width={1600}
+                      height={902}
                       className="w-full h-64 lg:h-full min-h-[280px] object-cover"
                       loading="lazy"
                     />

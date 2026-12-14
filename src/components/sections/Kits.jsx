@@ -60,6 +60,8 @@ export function Kits() {
                   <img
                     src={kit.image}
                     alt={kit.name}
+                    width={kit.imageWidth}
+                    height={kit.imageHeight}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

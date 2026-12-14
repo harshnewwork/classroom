@@ -10,15 +10,15 @@ import { EDUCATOR_TYPES, PACKAGES } from '../data/pricing';
  */
 
 export const siteConfig = {
-  domain: 'mentorsstudio.co.in',
-  siteUrl: 'https://mentorsstudio.co.in',
+  domain: 'www.mentorsstudio.co.in',
+  siteUrl: 'https://www.mentorsstudio.co.in',
   name: 'Mentors Studio',
   alternateName: 'Mentors Studio by The Vensej',
   brandLine: 'by The Vensej',
   tagline: 'You Bring the Knowledge. We Provide the Space.',
   brandTagline: 'Learn · Create · Grow',
   description:
-    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 7 air-conditioned cabins and 4 open areas from 4 to 30 seats at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages.',
+    'Furnished, managed classroom and teaching space rental for educators in Gurugram. 7 air-conditioned cabins and 4 open areas from 4 to 26 seats at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Pay per seat, flexible monthly packages.',
 
   // NAP (Name, Address, Phone) & Contact
   contact: {
@@ -57,7 +57,7 @@ export const siteConfig = {
   },
 
   // Default sharing assets
-  ogImage: '/images/reception-lobby.png',
+  ogImage: '/images/reception-lobby.webp',
 
   // Programmatic pricing references
   rates: {

@@ -55,8 +55,10 @@ export function LoadingScreen({ onComplete }) {
             {/* Monogram Emblem */}
             <div className="w-20 h-20 sm:w-24 sm:h-24 p-3 rounded-full bg-[#F7F2EA] border-2 border-[#C9A96B] shadow-xl shadow-black/40 flex items-center justify-center mb-6">
               <img
-                src="/brand/logo-monogram.png"
+                src="/brand/logo-monogram.webp"
                 alt="Mentors Studio monogram"
+                width={568}
+                height={465}
                 className="w-full h-full object-contain"
               />
             </div>

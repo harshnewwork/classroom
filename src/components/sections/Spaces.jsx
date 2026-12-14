@@ -168,6 +168,8 @@ export function Spaces({ onCabinSelect }) {
                     <img
                       src={selected.image}
                       alt={`${selected.name} — ${selected.capacity} seat air-conditioned teaching cabin on rent in Gurugram, Sector 57`}
+                      width={1600}
+                      height={902}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />

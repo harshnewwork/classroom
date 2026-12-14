@@ -22,7 +22,7 @@ const facilitiesDetailed = [
       'Climate-controlled split air conditioning throughout the year',
       'Cleaned, wiped, and reset between every teaching day',
     ],
-    image: '/images/studio-classroom-03.png',
+    image: '/images/studio-classroom-03.webp',
     highlight: false,
   },
   {
@@ -36,7 +36,7 @@ const facilitiesDetailed = [
       'Seamlessly connect your own MacBook/Windows laptop via provided high-speed HDMI',
       'On-site IT technician on standby to assist with setup, display tuning, and audio',
     ],
-    image: '/images/studio-classroom-02.png',
+    image: '/images/studio-classroom-02.webp',
     highlight: false,
   },
   {
@@ -50,7 +50,7 @@ const facilitiesDetailed = [
       'No bandwidth throttling or session data caps',
       'Secondary failover line ensures zero downtime during live classes',
     ],
-    image: '/images/studio-classroom-05.png',
+    image: '/images/studio-classroom-05.webp',
     highlight: true,
   },
   {
@@ -64,7 +64,7 @@ const facilitiesDetailed = [
       'Available on the floor throughout all 10:00 am to 8:45 pm hours',
       'Single point of contact for schedule adjustments and batch extensions',
     ],
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     highlight: false,
   },
   {
@@ -78,7 +78,7 @@ const facilitiesDetailed = [
       'Performs preventive maintenance on all in-cabin AV equipment',
       'Immediate in-person response — no waiting for outside help',
     ],
-    image: '/images/studio-classroom-06.png',
+    image: '/images/studio-classroom-06.webp',
     highlight: false,
   },
   {
@@ -92,7 +92,7 @@ const facilitiesDetailed = [
       'Professional security recording maintained on secure cloud storage',
       'Ensures a disciplined, safe learning atmosphere in the mall facility',
     ],
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     highlight: false,
   },
   {
@@ -106,7 +106,7 @@ const facilitiesDetailed = [
       'Waste bins cleared and air filters regularly inspected',
       'Deep scheduled cleaning for all floor tiles and upholstery',
     ],
-    image: '/images/studio-classroom-08.png',
+    image: '/images/studio-classroom-08.webp',
     highlight: false,
   },
   {
@@ -120,7 +120,7 @@ const facilitiesDetailed = [
       'Eliminates last-minute runs to external copy shops in Gurugram',
       'High-resolution scanning to email for student assignments',
     ],
-    image: '/images/reception-lobby.png',
+    image: '/images/reception-lobby.webp',
     highlight: false,
   },
   {
@@ -134,7 +134,7 @@ const facilitiesDetailed = [
       'Nominal monthly add-on for Starter, Growth, and Pro members',
       'Keyless or master-coded security within the managed studio suite',
     ],
-    image: '/images/facilities-lockers.png',
+    image: '/images/facilities-lockers.webp',
     highlight: false,
   },
   {
@@ -148,7 +148,7 @@ const facilitiesDetailed = [
       'Natural lighting ideal for daytime creative and design sessions',
       'Flexible booking for weekend workshops and experiential sessions',
     ],
-    image: '/images/terrace-balcony.png',
+    image: '/images/terrace-balcony.webp',
     highlight: false,
   },
 ];
@@ -157,8 +157,8 @@ export function FacilitiesPage() {
   return (
     <div className="bg-warm-stone min-h-screen">
       <SEO
-        title="Classroom Facilities & Amenities | AC, Wi-Fi, AV, CCTV — Mentors Studio"
-        description="Every classroom includes AC, high-speed Wi-Fi, digital screen connectivity, daily housekeeping, CCTV and an on-site manager — no separate setup or bills."
+        title="Classroom Facilities & Amenities - AC, Wi-Fi, CCTV"
+        description="Explore classroom facilities at Mentors Studio, including air-conditioning, high-speed Wi-Fi, whiteboards, CCTV and dedicated on-site support for your classes."
         canonicalPath="/facilities"
         breadcrumbs={[{ name: 'Facilities', path: '/facilities' }]}
       />
@@ -167,7 +167,7 @@ export function FacilitiesPage() {
         label="Facilities & Amenities"
         title="Everything You Need to Teach, Already in Place."
         subtitle="Step into fully equipped teaching spaces with air-conditioning, high-speed Wi-Fi, digital displays, whiteboards and dedicated on-site support. No setup hassles or separate utility bills."
-        image="/images/reception-lobby.png"
+        image="/images/reception-lobby.webp"
         cta={{ label: 'Schedule a Visit', to: '/contact#enquiry-form' }}
       />
 
@@ -211,7 +211,13 @@ export function FacilitiesPage() {
                     <div className={`relative overflow-hidden rounded-sm shadow-sm ${isReversed ? 'lg:order-2' : ''}`}>
                       <img
                         src={f.image}
-                        alt={`${f.title} — Premium classroom rental amenity at Mentors Studio Gurugram`}
+                        alt={f.image.includes('reception-lobby')
+                          ? 'Reception and lobby area at Mentors Studio, Vensej Mall, Sector 57, Gurugram'
+                          : f.image.includes('facilities-lockers')
+                            ? 'Secure lockers available for educators at Mentors Studio'
+                            : `${f.title} at Mentors Studio, Gurugram`}
+                        width={1600}
+                        height={902}
                         className="w-full h-64 lg:h-80 object-cover"
                         loading="lazy"
                       />
@@ -262,7 +268,7 @@ export function FacilitiesPage() {
           </p>
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <Link to="/spaces" className="text-[#8B6914] hover:text-[#5C450C] font-bold inline-flex items-center gap-1.5 transition-colors">
-              View cabin sizes from 4 to 30 seats <ArrowRight size={13} />
+              View cabin sizes from 4 to 26 seats <ArrowRight size={13} />
             </Link>
             <span className="text-[#DDD0B8]">|</span>
             <Link to="/pricing" className="text-[#8B6914] hover:text-[#5C450C] font-bold inline-flex items-center gap-1.5 transition-colors">

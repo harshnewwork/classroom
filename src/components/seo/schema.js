@@ -15,7 +15,7 @@ export function getLocalBusinessSchema() {
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
     priceRange: '₹₹',
-    image: `${siteConfig.siteUrl}/images/reception-lobby.png`,
+    image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.contact.address.street,

@@ -14,8 +14,10 @@ export function Hero() {
     <section id="home" ref={ref} className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#1A1A1A]">
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src="/images/reception-lobby.png"
+          src="/images/reception-lobby.webp"
           alt="Mentors Studio Reception and Campus Corridor — Furnished teaching spaces and classrooms for rent at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram"
+          width={1600}
+          height={902}
           className="h-full w-full object-cover object-center"
           fetchPriority="high"
         />
@@ -121,7 +123,7 @@ export function Hero() {
             <div className="p-4 sm:p-4.5 rounded-lg border border-[#3E342A] bg-[#1E1B18]/70 backdrop-blur-md shadow-md min-h-[148px] flex flex-col justify-between hover:border-[#C9A96B]/50 transition-all group">
               <div>
                 <span className="font-display font-medium italic text-[#D4B87A] text-2xl sm:text-3xl lg:text-[32px] leading-none">
-                  4–30
+                  4–26
                 </span>
               </div>
               <div className="mt-3">

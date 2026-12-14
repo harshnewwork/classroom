@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /manage-rooms-7f2a
 
-Sitemap: https://mentorsstudio.co.in/sitemap.xml
+Sitemap: https://www.mentorsstudio.co.in/sitemap.xml
 

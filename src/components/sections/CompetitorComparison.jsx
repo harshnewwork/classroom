@@ -62,11 +62,11 @@ const comparisonData = [
   },
   {
     criterion: 'Right-size rooms',
-    whyItMatters: '4 to 30 seats',
+    whyItMatters: '4 to 26 seats',
     rented: { ok: false, text: 'One fixed room; empty seats waste money' },
     home: { ok: false, text: 'Constrained by home living space' },
     institute: { ok: false, text: 'Assigned fixed batch sizes' },
-    mentors: { ok: true, text: 'Choose 4, 8, 10, 12, or 30 seats' },
+    mentors: { ok: true, text: 'Choose 4, 8, 10, 12, or 26 seats' },
   },
   {
     criterion: 'Grow without risk',

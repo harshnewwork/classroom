@@ -36,7 +36,7 @@ export function PageHero({ label, title, subtitle, image, cta }) {
       {image && (
         <>
           <div className="absolute inset-0">
-            <img src={image} alt="" className="w-full h-full object-cover opacity-25" />
+            <img src={image} alt="Furnished classroom and teaching spaces at Mentors Studio" width={1600} height={902} className="w-full h-full object-cover opacity-25" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A]/50 via-[#1A1A1A]/60 to-[#1A1A1A]" />
         </>

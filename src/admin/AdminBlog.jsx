@@ -164,7 +164,7 @@ export function AdminBlog({ showToast }) {
         <div>
           <label className={labelClass}>Cover image</label>
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-[#C9A96B] px-3 py-2 text-sm hover:bg-[#EADCC8]"><ImagePlus size={16} /> {uploading ? 'Uploading…' : 'Choose image'}<input className="sr-only" type="file" accept="image/*" onChange={uploadCover} disabled={uploading} /></label>
-          {form.cover_image_url && <img src={form.cover_image_url} alt={form.cover_image_alt || 'Cover image preview'} className="mt-3 max-h-56 rounded-sm object-cover" />}
+          {form.cover_image_url && <img src={form.cover_image_url} alt={form.cover_image_alt || 'Cover image preview'} width={1200} height={800} className="mt-3 max-h-56 rounded-sm object-cover" />}
           <div className="mt-3"><label className={labelClass}>Cover image alt text</label><input className={inputClass} value={form.cover_image_alt || ''} onChange={(e) => setField('cover_image_alt', e.target.value)} /></div>
         </div>
         <div><label className={labelClass}>Excerpt <span className="normal-case tracking-normal">({(form.excerpt || '').length}/200)</span></label><textarea className={inputClass} rows="3" maxLength="300" value={form.excerpt} onChange={(e) => setField('excerpt', e.target.value)} placeholder="A short summary for the blog listing." /></div>

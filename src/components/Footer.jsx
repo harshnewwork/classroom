@@ -59,9 +59,12 @@ export function Footer() {
             <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
               <div className="w-[46px] h-[46px] border border-[#C9A96B]/70 bg-[#F7F2EA] rounded-sm p-1 flex items-center justify-center flex-shrink-0 relative shadow-md group-hover:border-[#C9A96B] transition-all">
                 <img
-                  src="/brand/logo-monogram.png"
+                  src="/brand/logo-monogram.webp"
                   alt="Mentors Studio monogram emblem"
+                  width={568}
+                  height={465}
                   className="w-full h-full object-contain"
+                  loading="lazy"
                 />
               </div>
               <div className="flex flex-col leading-none">

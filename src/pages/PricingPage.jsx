@@ -140,8 +140,8 @@ export function PricingPage() {
   return (
     <div className="bg-premium-dark min-h-screen">
       <SEO
-        title="Classroom Rental Pricing — Pay Per Seat, Transparent Packages | Mentors Studio"
-        description="Transparent per-seat, per-session pricing for classroom rental in Gurugram. Save up to 15% with Starter, Growth, Pro and Elite packages with free locker inclusion."
+        title="Classroom Rental Pricing in Gurgaon | Transparent Pricing"
+        description="Explore transparent classroom rental pricing with flexible packages to suit your teaching requirements. Call +91 99900 35859 for package details and enquiries."
         canonicalPath="/pricing"
         schema={schemas}
         breadcrumbs={[{ name: 'Pricing', path: '/pricing' }]}
@@ -151,7 +151,7 @@ export function PricingPage() {
         label="Pricing & Packages"
         title="Simple, Transparent Classroom Rental Pricing"
         subtitle="Pay per seat, per session. Choose a commitment package that matches your teaching schedule and unlock volume discounts up to 15%. Billed monthly in arrears after you teach — never upfront lock-in."
-        image="/images/studio-classroom-08.png"
+        image="/images/studio-classroom-08.webp"
         cta={{ label: 'Calculate Your Batch Cost', to: '#calculator' }}
       />
 
@@ -196,7 +196,7 @@ export function PricingPage() {
             Traditional coaching room rentals in Gurugram demand fixed monthly leases between ₹35,000 and ₹75,000 regardless of student turnout. Mentors Studio replaces that liability with an educator-first variable model: you pay strictly per seat, per session, billed monthly in arrears. You collect tuition fees from your students first throughout the month, then settle your classroom invoice with zero cashflow strain.
           </p>
           <p className="font-body text-[#A89880] text-sm lg:text-base leading-relaxed font-light mb-4">
-            To reserve a dedicated room, every cabin requires a reasonable 80% minimum billable capacity (rounded to the nearest seat). In a 4-seat cabin, the minimum bill is 3 seats; in an 8-seat cabin, it is 6 seats; in a 12-seat cabin, it is 10 seats; in a 10-seat open seating area, it is 8 seats; and in our 30-seat flagship seminar hall, it is 24 seats. If 5 students attend your 8-seat cabin, you pay for 6 seats. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
+            To reserve a dedicated room, every cabin requires a reasonable 80% minimum billable capacity (rounded to the nearest seat). In a 4-seat cabin, the minimum bill is 3 seats; in an 8-seat cabin, it is 6 seats; in a 12-seat cabin, it is 10 seats; in a 10-seat open seating area, it is 8 seats; and in our 26-seat flagship seminar hall, it is 21 seats. If 5 students attend your 8-seat cabin, you pay for 6 seats. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
           </p>
           <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono">
             <Link to="/spaces" className="text-[#C9A96B] hover:text-[#F7F2EA] font-semibold inline-flex items-center gap-1">
