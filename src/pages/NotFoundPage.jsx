@@ -17,7 +17,7 @@ export function NotFoundPage() {
         label="Error 404"
         title={<>Page Not Found — <span className="text-gradient">Let's Get You Back on Track.</span></>}
         subtitle="The link you followed may be broken or the page may have been moved. Browse our main sections below to find the classroom and teaching details you need."
-        image="/images/reception-lobby.webp"
+        image="/images/spaces/office-corridor.webp"
       />
 
       <section className="max-w-4xl mx-auto px-6 lg:px-8 py-16">
@@ -51,7 +51,7 @@ export function NotFoundPage() {
                 Browse Teaching Cabins
               </h3>
               <p className="font-body text-[#7A6A50] text-sm mt-1 font-light">
-                Explore all 7 cabins and 4 open areas (4–26 seats), photos, seating configurations, and tech setups.
+                Explore all 6 cabins and 4 open areas (4–26 seats), photos, seating configurations, and tech setups.
               </p>
             </div>
           </Link>

@@ -14,7 +14,7 @@ export function Hero() {
     <section id="home" ref={ref} className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#1A1A1A]">
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src="/images/reception-lobby.webp"
+          src="/images/spaces/office-corridor.webp"
           alt="Mentors Studio Reception and Campus Corridor — Furnished teaching spaces and classrooms for rent at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram"
           width={1600}
           height={902}

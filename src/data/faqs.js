@@ -55,7 +55,7 @@ export const FAQS = [
     id: 'min-billing-calculation',
     category: 'Pricing & Billing',
     question: 'How is billing calculated if fewer students show up than expected (minimum billable seats)?',
-    answer: 'To reserve a dedicated cabin exclusively for your batch, each room requires a minimum billable seat threshold set at 80% of capacity, rounded to the nearest seat (for example, 3 seats in a 4-seat cabin, 6 seats in an 8-seat cabin, 8 seats in a 10-seat open area, 10 seats in a 12-seat cabin, or 21 seats in a 26-seat seminar room). If fewer students attend on a given day, you are billed only for that minimum; when attendance exceeds the minimum, you pay only for the exact seats occupied.',
+    answer: 'To reserve a dedicated cabin exclusively for your batch, each room has a minimum billable seat threshold. Most rooms use 80% of capacity rounded to the nearest seat; the 26-seat Lotus has a minimum of 20 billed seats. For example, minimums are 3 seats in a 4-seat cabin, 6 in an 8-seat cabin, 8 in a 10-seat open area, and 10 in a 12-seat cabin. If fewer students attend, you are billed only for the applicable minimum; when attendance exceeds it, you pay for the exact seats occupied.',
   },
   {
     id: 'parking',
@@ -73,7 +73,7 @@ export const FAQS = [
     id: 'scale-cabin-size',
     category: 'Booking & Commitment',
     question: 'What happens if I need a larger or smaller cabin later?',
-    answer: 'Flexibility is a cornerstone of Mentors Studio. As your batch expands or contracts, you can request an upgrade or change of cabin size through the on-site manager. With 7 distinct cabins ranging from 4 to 26 seats plus four open-format areas, you can seamlessly transition between room capacities as your student enrollment grows.',
+    answer: 'Flexibility is a cornerstone of Mentors Studio. As your batch expands or contracts, you can request an upgrade or change of cabin size through the on-site manager. With 6 distinct cabins ranging from 4 to 26 seats plus four open-format areas, you can seamlessly transition between room capacities as your student enrollment grows.',
   },
   {
     id: 'sunday-classes',
@@ -97,7 +97,7 @@ export const FAQS = [
     id: 'cabin-capacities-layout',
     category: 'Facilities & Tech',
     question: 'How many students can a 4, 8, 12 or 26-seat cabin hold comfortably?',
-    answer: 'Every cabin capacity is rated for comfortable ergonomic learning with individual desks, proper sightlines to the display screen and whiteboard, and adequate aisle space. Our 4-seat and 8-seat cabins are tailored for personalized tutoring, 12-seat cabins accommodate standard school or language batches, and our 26-seat seminar hall comfortably accommodates large competitive exam batches or workshops.',
+    answer: 'Every cabin capacity is rated for comfortable ergonomic learning with individual desks, proper sightlines to the display screen and whiteboard, and adequate aisle space. Our 4-seat and 8-seat cabins are tailored for personalized tutoring, 12-seat cabins accommodate standard school or language batches, and Lotus comfortably accommodates large competitive exam batches or workshops with 26 seats.',
   },
 ];
 

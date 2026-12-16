@@ -18,13 +18,13 @@ const typeColors = {
 };
 
 const compareRows = [
-  ['A & B', 'Standard', 4, 3, 750, 600],
-  ['C & D', 'Standard', 8, 6, 1500, 1200],
-  ['E & F', 'Large', 12, 10, 2500, 2000],
-  ['G', 'Seminar', 26, 21, 5250, 4200],
-  ['Open Seating 1 & 2', 'Open Area', 10, 8, 2000, 1600],
-  ['Art & Craft', 'Open Area', 16, 13, 3250, 2600],
-  ['Botany', 'Open Area', 20, 16, 4000, 3200],
+  ['Rose 1 & Rose 2', 'Standard', 4, 3, 750, 600],
+  ['Lavender', 'Standard', 8, 6, 1500, 1200],
+  ['Lily 1 & Lily 2', 'Large', 12, 10, 2500, 2000],
+  ['Lotus', 'Seminar', 26, 20, 5000, 4000],
+  ['Tulip 1 & Tulip 2', 'Open Area', 10, 8, 2000, 1600],
+  ['Orchid (Art & Craft)', 'Open Area', 16, 13, 3250, 2600],
+  ['Sunflower (Botany)', 'Open Area', 20, 16, 4000, 3200],
 ];
 
 function CapacityBar({ capacity, minBillable }) {
@@ -76,8 +76,8 @@ export function SpacesPage() {
       <PageHero
         label="Our Spaces & Cabins"
         title="Find a Space That Fits Your Teaching Needs."
-        subtitle="Seven teaching cabins from 4 to 26 seats, plus two open seating areas, an Art & Craft area and a Botany area. Fully furnished with AC, high-speed Wi-Fi and digital screens."
-        image="/images/studio-classroom-08.webp"
+        subtitle="Six teaching cabins from 4 to 26 seats, plus two open seating areas, Orchid for Art & Craft and Sunflower for Botany. Fully furnished with AC, high-speed Wi-Fi and digital screens."
+        image="/images/spaces/lotus.webp"
         cta={{ label: 'Book a Space', to: '/contact#enquiry-form' }}
       />
 
@@ -86,7 +86,7 @@ export function SpacesPage() {
       {/* Stats */}
       <div className="bg-[#1A1A1A] border-b border-[#3A3228]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[['7','Teaching cabins'],['4','Open areas'],['120','Total seats'],['4–26','Seats per cabin']].map(([v, l]) => (
+          {[['6','Teaching cabins'],['4','Open areas'],['122','Total seats'],['4–26','Seats per cabin']].map(([v, l]) => (
             <div key={l} className="text-center">
               <p className="font-display font-bold text-[#D4B87A] text-3xl italic">{v}</p>
               <p className="font-mono text-[9.5px] text-[#EADCC8] mt-1 tracking-wider uppercase font-semibold">{l}</p>
@@ -105,7 +105,7 @@ export function SpacesPage() {
             </h2>
           </div>
           <p className="font-body text-[#3E2F1F] text-base leading-relaxed font-normal mb-6">
-            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 7 private cabins and 4 open areas, accommodating groups of 4–26 students.
+            Professional teaching spaces with furnished cabins, digital displays, whiteboards and high-speed Wi-Fi. Choose from 6 private cabins and 4 open areas, accommodating groups of 4–26 students.
           </p>
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <Link to="/pricing" className="text-[#8B6914] hover:text-[#5C450C] font-bold inline-flex items-center gap-1.5 transition-colors">
@@ -135,7 +135,7 @@ export function SpacesPage() {
                 How Minimum Billing Works
               </h3>
               <p className="font-body text-[#3E2F1F] text-sm leading-relaxed font-normal max-w-2xl">
-                A minimum of 80% of cabin capacity is billed per session. Pay for additional seats only when used.
+                Minimum billed seats are based on room capacity. The 26-seat Lotus has a minimum of 20 seats; additional seats are billed only when used.
               </p>
             </div>
           </div>
@@ -194,7 +194,7 @@ export function SpacesPage() {
                 return (
                   <StaggerItem key={cabin.id}>
                     <motion.button
-                      id={cabin.type === 'Standard' && cabin.id === 'A' ? 'standard-cabins' : cabin.type === 'Medium' && cabin.id === 'E' ? 'medium-cabins' : cabin.type === 'Large' && cabin.id === 'G' ? 'large-cabins' : cabin.type === 'Seminar' ? 'seminar-cabins' : cabin.type === 'Open Area' && cabin.id === 'ARTS' ? 'open-area' : undefined}
+                      id={cabin.type === 'Standard' && cabin.id === 'A' ? 'standard-cabins' : cabin.type === 'Medium' && cabin.id === 'E' ? 'medium-cabins' : cabin.type === 'Large' && cabin.id === 'D' ? 'large-cabins' : cabin.type === 'Seminar' ? 'seminar-cabins' : cabin.type === 'Open Area' && cabin.id === 'ARTS' ? 'open-area' : undefined}
                       onClick={() => setSelected(cabin)} whileHover={{ x: 3 }}
                       className={`w-full text-left p-4 rounded-sm border transition-all duration-200 group scroll-mt-28 ${
                         isSel ? 'border-[#8B6914] bg-[#8B6914]/8 shadow-sm' : 'border-[#DDD0B8] hover:border-[#8B6914]/60 bg-[#F7F2EA]'
@@ -203,7 +203,7 @@ export function SpacesPage() {
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-sm flex items-center justify-center font-display font-bold text-sm flex-shrink-0"
                             style={{ background: tc.bg, color: tc.text }}>
-                            {cabin.id === 'ARTS' ? 'A+' : cabin.id === 'BALCONY' ? 'B+' : cabin.id}
+                            {cabin.badge}
                           </div>
                           <div>
                             <p className="font-display font-bold text-[#1A1A1A] text-sm group-hover:text-[#8B6914] transition-colors">{cabin.name}</p>

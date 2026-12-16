@@ -66,7 +66,7 @@ export function Spaces({ onCabinSelect }) {
               className="font-display font-bold text-[#1A1A1A] leading-[1.12] tracking-tight max-w-xl"
               style={{ fontSize: 'clamp(2rem, 3.4vw, 2.9rem)' }}
             >
-              Seven Cabins and Four{' '}
+              Six Cabins and Four{' '}
               <span className="text-[#8B6914] italic">Open Spaces.</span>
             </h2>
             <p className="font-body text-[#3E2F1F] text-sm max-w-sm leading-relaxed font-normal">
@@ -77,7 +77,7 @@ export function Spaces({ onCabinSelect }) {
           <div className="flex flex-wrap items-center gap-6 mt-6 pt-6 border-t border-[#DDD0B8] text-[11px] font-mono text-[#3E2F1F] font-semibold">
             <span className="flex items-center gap-2">
               <span className="w-4 h-4 bg-[#C9A96B] border border-[#A8883F] rounded-xs" />
-              Seats always billed (min. 80%)
+              Minimum seats billed
             </span>
             <span className="flex items-center gap-2">
               <span className="w-4 h-4 bg-[#E5D7C3] border border-[#A89880] rounded-xs" />
@@ -110,7 +110,7 @@ export function Spaces({ onCabinSelect }) {
                             className="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0 font-display font-bold text-sm shadow-xs"
                             style={{ background: tc.bg, color: tc.text }}
                           >
-                            {cabin.id === 'ARTS' ? 'A+' : cabin.id === 'BALCONY' ? 'B+' : cabin.id}
+                            {cabin.badge}
                           </div>
                           <div>
                             <p className="font-display font-bold text-[#1A1A1A] text-sm group-hover:text-[#8B6914] transition-colors">

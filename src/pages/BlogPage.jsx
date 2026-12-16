@@ -33,7 +33,7 @@ export function BlogPage({ initialPosts }) {
 
   return <div className="min-h-screen bg-warm-stone">
     <SEO title="Blog | Education Spaces & Classroom Rental Insights" description="Read the latest updates from Mentors Studio about classroom spaces, rental options, facilities, pricing and everything you need to know before renting a classroom." canonicalPath="/blog" breadcrumbs={[{ name: 'Blog', path: '/blog' }]} />
-    <PageHero label="Mentors Studio Journal" title="Ideas for Better Learning Spaces." subtitle="Guides and stories for educators, tutors, and the people building inspiring classrooms." image="/images/studio-classroom-08.webp" />
+    <PageHero label="Mentors Studio Journal" title="Ideas for Better Learning Spaces." subtitle="Guides and stories for educators, tutors, and the people building inspiring classrooms." image="/images/spaces/lotus.webp" />
     <Breadcrumbs items={[{ name: 'Blog' }]} />
     <section className="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-16">
       {categories.length > 1 && <div className="mb-8 flex flex-wrap gap-2" aria-label="Filter posts by category">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${category === item ? 'border-[#1A1A1A] bg-[#1A1A1A] text-[#F7F2EA]' : 'border-[#DDD0B8] bg-[#FAF6F0] text-[#5A4A2A] hover:border-[#C9A96B]'}`}>{item}</button>)}</div>}

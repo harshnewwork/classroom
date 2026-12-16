@@ -83,10 +83,11 @@ export const MIN_BILLABLE_PCT = 0.8; // 80% of cabin capacity, rounded to neares
 
 /**
  * Calculate minimum billable seats for a given cabin capacity.
- * Rule: round(capacity × 80%)
- * Examples: 4 → 3, 8 → 6, 12 → 10, 26 → 21 seats minimum
+ * Rule: round(capacity × 80%), except the 26-seat Lotus which bills a minimum of 20.
+ * Examples: 4 → 3, 8 → 6, 12 → 10, 26 → 20 seats minimum
  */
 export function getMinBillable(cabinCapacity) {
+  if (Number(cabinCapacity) === 26) return 20;
   return Math.round(cabinCapacity * MIN_BILLABLE_PCT);
 }
 

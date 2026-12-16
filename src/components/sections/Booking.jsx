@@ -43,13 +43,13 @@ const timeOptions = [
 ];
 
 const cabinOptions = [
-  '4 seats (Cabin A/B)',
-  '8 seats (Cabin C/D)',
-  '12 seats (Cabin E/F)',
-  '26 seats (Cabin G)',
-  'Open Seating (10 seats)',
-  'Art & Craft (16 seats)',
-  'Botany (20 seats)',
+  'Rose 1 / Rose 2 (4 seats)',
+  'Lavender (8 seats)',
+  'Lily 1 / Lily 2 (12 seats)',
+  'Lotus (26 seats)',
+  'Tulip 1 / Tulip 2 (10 seats)',
+  'Orchid (Art & Craft, 16 seats)',
+  'Sunflower (Botany, 20 seats)',
   'Not sure yet',
 ];
 

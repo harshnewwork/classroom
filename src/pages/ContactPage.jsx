@@ -40,13 +40,13 @@ const timeOpts = [
 ];
 
 const cabinOpts = [
-  '4 seats (Cabin A/B)',
-  '8 seats (Cabin C/D)',
-  '12 seats (Cabin E/F)',
-  '26 seats (Cabin G)',
-  'Open Seating (10 seats)',
-  'Art & Craft (16 seats)',
-  'Botany (20 seats)',
+  'Rose 1 / Rose 2 (4 seats)',
+  'Lavender (8 seats)',
+  'Lily 1 / Lily 2 (12 seats)',
+  'Lotus (26 seats)',
+  'Tulip 1 / Tulip 2 (10 seats)',
+  'Orchid (Art & Craft, 16 seats)',
+  'Sunflower (Botany, 20 seats)',
   'Not sure yet',
 ];
 
@@ -259,7 +259,7 @@ export function ContactPage() {
         label="Contact & Location"
         title="The Right Space for Every Teaching Ambition."
         subtitle="Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Explore our furnished cabins and open spaces, and find the right setup for your teaching needs."
-        image="/images/reception-lobby.webp"
+        image="/images/spaces/office-corridor.webp"
         cta={{ label: 'Send an Enquiry', to: '#enquiry-form' }}
       />
 

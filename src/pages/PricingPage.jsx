@@ -113,7 +113,7 @@ function PricingCard({ pkg, educatorType, isActive, onClick }) {
       <div className="mt-4 pt-3 border-t border-[#3A3228] flex flex-col gap-1.5">
         {[
           'Pay after you teach',
-          'Min. 80% seats billed',
+          'Minimum seats billed',
           pkg.discountLabel,
           `${pkg.depositPercent}% refundable deposit`,
           ...(pkg.hasFreeLocker ? ['Complimentary free locker'] : []),
@@ -151,7 +151,7 @@ export function PricingPage() {
         label="Pricing & Packages"
         title="Simple, Transparent Classroom Rental Pricing"
         subtitle="Pay per seat, per session. Choose a commitment package that matches your teaching schedule and unlock volume discounts up to 15%. Billed monthly in arrears after you teach — never upfront lock-in."
-        image="/images/studio-classroom-08.webp"
+        image="/images/spaces/lotus.webp"
         cta={{ label: 'Calculate Your Batch Cost', to: '#calculator' }}
       />
 
@@ -196,11 +196,11 @@ export function PricingPage() {
             Traditional coaching room rentals in Gurugram demand fixed monthly leases between ₹35,000 and ₹75,000 regardless of student turnout. Mentors Studio replaces that liability with an educator-first variable model: you pay strictly per seat, per session, billed monthly in arrears. You collect tuition fees from your students first throughout the month, then settle your classroom invoice with zero cashflow strain.
           </p>
           <p className="font-body text-[#A89880] text-sm lg:text-base leading-relaxed font-light mb-4">
-            To reserve a dedicated room, every cabin requires a reasonable 80% minimum billable capacity (rounded to the nearest seat). In a 4-seat cabin, the minimum bill is 3 seats; in an 8-seat cabin, it is 6 seats; in a 12-seat cabin, it is 10 seats; in a 10-seat open seating area, it is 8 seats; and in our 26-seat flagship seminar hall, it is 21 seats. If 5 students attend your 8-seat cabin, you pay for 6 seats. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
+            Most rooms require a minimum bill of 80% of capacity, rounded to the nearest seat. A 4-seat room bills a minimum of 3 seats; an 8-seat room, 6; a 12-seat room, 10; and a 10-seat open area, 8. Lotus, the 26-seat room, has a minimum bill of 20 seats. If 5 students attend an 8-seat cabin, you pay for 6 seats. With packages offering up to 15% savings, educators run high-margin batches without ever risking lease penalties.
           </p>
           <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono">
             <Link to="/spaces" className="text-[#C9A96B] hover:text-[#F7F2EA] font-semibold inline-flex items-center gap-1">
-              Explore 7 cabins & 4 open areas <ArrowRight size={12} />
+              Explore 6 cabins & 4 open areas <ArrowRight size={12} />
             </Link>
             <span className="text-[#3A3228]">·</span>
             <Link to="/faq" className="text-[#C9A96B] hover:text-[#F7F2EA] font-semibold inline-flex items-center gap-1">
@@ -248,7 +248,7 @@ export function PricingPage() {
             <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A89880] mb-5">Important pricing conditions</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { icon: '📊', title: 'Minimum 80% billing', desc: 'Even if fewer students attend, you are billed for at least 80% of cabin capacity per session, rounded to the nearest seat.' },
+                { icon: '📊', title: 'Minimum seats billed', desc: 'Most rooms bill a minimum of 80% of capacity. Lotus, the 26-seat room, has a 20-seat minimum.' },
                 { icon: '💳', title: 'Refundable deposit', desc: 'All packages include a refundable security deposit (Starter 30%, Growth 25%, Pro 20%, Elite 15% + Free locker), returned 100% when you complete the term.' },
                 { icon: '⏳', title: 'Session validity', desc: 'Package sessions remain valid across the allocated duration (2, 3, 6, or 12 months) for predictable scheduling.' },
                 { icon: '📅', title: 'Monthly billing', desc: 'Receive a consolidated GST invoice at the end of each month. Collect from your students first, then pay.' },

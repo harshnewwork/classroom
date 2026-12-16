@@ -19,20 +19,20 @@ const steps = [
       'Specify your expected batch size (4 to 26 students)',
       'Indicate preferred session timings and recurring days',
     ],
-    image: '/images/reception-lobby.webp',
+    image: '/images/spaces/office-corridor.webp',
     color: '#8B6914',
   },
   {
     num: '02',
     title: 'Visit & Choose',
     tagline: 'Explore the space and select your cabin.',
-    desc: 'Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Tour all 7 cabins and 4 open areas, test the digital displays, and select the space that fits your style.',
+    desc: 'Visit Mentors Studio at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Tour all 6 cabins and 4 open areas, test the digital displays, and select the space that fits your style.',
     details: [
       'Inspect classroom layouts and ergonomic furniture',
       'Test display screens and high-speed Wi-Fi',
       'Confirm room acoustics and air-conditioning comfort',
     ],
-    image: '/images/studio-classroom-02.webp',
+    image: '/images/spaces/rose-2.webp',
     color: '#8B6914',
   },
   {
@@ -45,7 +45,7 @@ const steps = [
       'Guaranteed cabin reservation for every session',
       'Dedicated on-site manager and IT support assigned',
     ],
-    image: '/images/facilities-lockers.webp',
+    image: '/images/spaces/lounge.webp',
     color: '#8B6914',
   },
   {
@@ -58,7 +58,7 @@ const steps = [
       'Collect your student tuition fees first during the month',
       'Transparent monthly billing with volume package savings',
     ],
-    image: '/images/studio-classroom-06.webp',
+    image: '/images/spaces/lily-2.webp',
     color: '#8B6914',
   },
 ];
@@ -83,7 +83,7 @@ export function HowItWorksPage() {
         label="Booking Process"
         title="From Booking to Teaching — How It Works"
         subtitle="Four clear steps from enquiry to your first class at Vensej Mall, Sector 57, Golf Course Extension Road, Gurugram. Simple process, transparent packages, and monthly billing based on student collections."
-        image="/images/terrace-balcony.webp"
+        image="/images/spaces/balcony-walkway.webp"
         cta={{ label: 'Start Your Enquiry', to: '/contact#enquiry-form' }}
       />
 

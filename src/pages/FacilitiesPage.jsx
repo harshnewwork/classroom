@@ -22,7 +22,7 @@ const facilitiesDetailed = [
       'Climate-controlled split air conditioning throughout the year',
       'Cleaned, wiped, and reset between every teaching day',
     ],
-    image: '/images/studio-classroom-03.webp',
+    image: '/images/spaces/rose-1.webp',
     highlight: false,
   },
   {
@@ -36,7 +36,7 @@ const facilitiesDetailed = [
       'Seamlessly connect your own MacBook/Windows laptop via provided high-speed HDMI',
       'On-site IT technician on standby to assist with setup, display tuning, and audio',
     ],
-    image: '/images/studio-classroom-02.webp',
+    image: '/images/spaces/rose-2.webp',
     highlight: false,
   },
   {
@@ -50,7 +50,7 @@ const facilitiesDetailed = [
       'No bandwidth throttling or session data caps',
       'Secondary failover line ensures zero downtime during live classes',
     ],
-    image: '/images/studio-classroom-05.webp',
+    image: '/images/spaces/tulip-1.webp',
     highlight: true,
   },
   {
@@ -59,12 +59,12 @@ const facilitiesDetailed = [
     summary: 'Professional support every operating day.',
     details: [
       'Dedicated manager handles the shared booking calendar',
-      'Prevents double bookings across all 7 cabins and 4 open areas',
+      'Prevents double bookings across all 6 cabins and 4 open areas',
       'Assists with educator onboarding and student reception',
       'Available on the floor throughout all 10:00 am to 8:45 pm hours',
       'Single point of contact for schedule adjustments and batch extensions',
     ],
-    image: '/images/reception-lobby.webp',
+    image: '/images/spaces/office-corridor.webp',
     highlight: false,
   },
   {
@@ -78,7 +78,7 @@ const facilitiesDetailed = [
       'Performs preventive maintenance on all in-cabin AV equipment',
       'Immediate in-person response — no waiting for outside help',
     ],
-    image: '/images/studio-classroom-06.webp',
+    image: '/images/spaces/lily-2.webp',
     highlight: false,
   },
   {
@@ -92,7 +92,7 @@ const facilitiesDetailed = [
       'Professional security recording maintained on secure cloud storage',
       'Ensures a disciplined, safe learning atmosphere in the mall facility',
     ],
-    image: '/images/reception-lobby.webp',
+    image: '/images/spaces/office-corridor.webp',
     highlight: false,
   },
   {
@@ -106,7 +106,7 @@ const facilitiesDetailed = [
       'Waste bins cleared and air filters regularly inspected',
       'Deep scheduled cleaning for all floor tiles and upholstery',
     ],
-    image: '/images/studio-classroom-08.webp',
+    image: '/images/spaces/lotus.webp',
     highlight: false,
   },
   {
@@ -120,7 +120,7 @@ const facilitiesDetailed = [
       'Eliminates last-minute runs to external copy shops in Gurugram',
       'High-resolution scanning to email for student assignments',
     ],
-    image: '/images/reception-lobby.webp',
+    image: '/images/spaces/office-corridor.webp',
     highlight: false,
   },
   {
@@ -134,7 +134,7 @@ const facilitiesDetailed = [
       'Nominal monthly add-on for Starter, Growth, and Pro members',
       'Keyless or master-coded security within the managed studio suite',
     ],
-    image: '/images/facilities-lockers.webp',
+    image: '/images/spaces/lounge.webp',
     highlight: false,
   },
   {
@@ -148,7 +148,7 @@ const facilitiesDetailed = [
       'Natural lighting ideal for daytime creative and design sessions',
       'Flexible booking for weekend workshops and experiential sessions',
     ],
-    image: '/images/terrace-balcony.webp',
+    image: '/images/spaces/balcony-walkway.webp',
     highlight: false,
   },
 ];
@@ -167,7 +167,7 @@ export function FacilitiesPage() {
         label="Facilities & Amenities"
         title="Everything You Need to Teach, Already in Place."
         subtitle="Step into fully equipped teaching spaces with air-conditioning, high-speed Wi-Fi, digital displays, whiteboards and dedicated on-site support. No setup hassles or separate utility bills."
-        image="/images/reception-lobby.webp"
+        image="/images/spaces/office-corridor.webp"
         cta={{ label: 'Schedule a Visit', to: '/contact#enquiry-form' }}
       />
 

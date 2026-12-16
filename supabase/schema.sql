@@ -447,21 +447,20 @@ alter publication supabase_realtime add table public.enquiries;
 alter publication supabase_realtime add table public.room_slot_bookings;
 
 -- ==============================================================================
--- 11. SEED ROOMS DATA (11 fixed rooms from src/data/cabins.js)
+-- 11. SEED ROOMS DATA (10 fixed spaces from src/data/cabins.js)
 -- ==============================================================================
 insert into public.rooms (id, name, capacity, type, is_booked, booked_note)
 values
-  ('A', 'Cabin A', 4, 'Standard', false, null),
-  ('B', 'Cabin B', 4, 'Standard', false, null),
-  ('C', 'Cabin C', 8, 'Standard', false, null),
-  ('D', 'Cabin D', 8, 'Standard', false, null),
-  ('E', 'Cabin E', 12, 'Large', false, null),
-  ('F', 'Cabin F', 12, 'Large', false, null),
-  ('G', 'Cabin G', 30, 'Seminar', false, null),
-  ('ARTS', 'Art & Craft', 16, 'Open Area', false, null),
-  ('BALCONY', 'Botany', 20, 'Open Area', false, null),
-  ('OPEN1', 'Open Seating 1', 10, 'Open Area', false, null),
-  ('OPEN2', 'Open Seating 2', 10, 'Open Area', false, null)
+  ('A', 'Rose 1', 4, 'Standard', false, null),
+  ('B', 'Rose 2', 4, 'Standard', false, null),
+  ('C', 'Lavender', 8, 'Standard', false, null),
+  ('D', 'Lily 1', 12, 'Large', false, null),
+  ('E', 'Lily 2', 12, 'Large', false, null),
+  ('F', 'Lotus', 26, 'Seminar', false, null),
+  ('ARTS', 'Orchid (Art & Craft)', 16, 'Open Area', false, null),
+  ('BALCONY', 'Sunflower (Botany)', 20, 'Open Area', false, null),
+  ('OPEN1', 'Tulip 1', 10, 'Open Area', false, null),
+  ('OPEN2', 'Tulip 2', 10, 'Open Area', false, null)
 on conflict (id) do update set
   name = excluded.name,
   capacity = excluded.capacity,

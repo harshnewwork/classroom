@@ -9,7 +9,7 @@ import { getBreadcrumbSchema } from './schema';
  * @param {string} description - Meta description (140-155 chars)
  * @param {string} canonicalPath - Route path, e.g. '/pricing'
  * @param {string} [ogType='website'] - Open Graph type
- * @param {string} [ogImage] - Relative image path, e.g. '/images/reception-lobby.webp'
+ * @param {string} [ogImage] - Relative image path, e.g. '/images/spaces/office-corridor.webp'
  * @param {Array|Object} [schema] - One or more JSON-LD schema objects
  * @param {Array<{name: string, path: string}>} [breadcrumbs] - Breadcrumb items for BreadcrumbList schema
  */
