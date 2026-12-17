@@ -202,11 +202,11 @@ export function SpacesPage() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className={cabin.badge
-                            ? "w-16 h-32 rounded-sm overflow-hidden flex-shrink-0 border border-[#D9C69F] bg-[#F8F0E2] shadow-sm"
+                            ? `${cabin.id === 'ARTS' ? 'w-16 aspect-[0.83]' : 'w-16 h-32'} rounded-sm overflow-hidden flex-shrink-0 border border-[#D9C69F] bg-[#F8F0E2] shadow-sm`
                             : "w-9 h-9 rounded-sm flex items-center justify-center font-display font-bold text-sm flex-shrink-0"}
                             style={cabin.badge ? undefined : { background: tc.bg, color: tc.text }}>
                             {cabin.badge ? (
-                              <img src={cabin.badge} alt={`${cabin.name} room sign`} className="h-full w-full object-contain" />
+                              <img src={cabin.badge} alt={`${cabin.name} room sign`} className={`h-full w-full ${cabin.id === 'ARTS' ? 'object-contain' : 'object-fill'}`} />
                             ) : (
                               <Sprout size={21} aria-hidden="true" className="text-[#D4E8C2]" />
                             )}
