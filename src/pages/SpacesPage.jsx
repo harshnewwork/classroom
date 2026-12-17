@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, AlertCircle, ChevronRight, Users, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ChevronRight, Users, ArrowRight, Sparkles, Sprout } from 'lucide-react';
 import { PageHero } from '../components/ui/PageHero';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import { AnimatedSection, StaggerContainer, StaggerItem } from '../components/ui/AnimatedSection';
@@ -203,7 +203,11 @@ export function SpacesPage() {
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-sm flex items-center justify-center font-display font-bold text-sm flex-shrink-0"
                             style={{ background: tc.bg, color: tc.text }}>
-                            {cabin.badge}
+                            {cabin.badge ? (
+                              <img src={cabin.badge} alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
+                            ) : (
+                              <Sprout size={21} aria-hidden="true" className="text-[#D4E8C2]" />
+                            )}
                           </div>
                           <div>
                             <p className="font-display font-bold text-[#1A1A1A] text-sm group-hover:text-[#8B6914] transition-colors">{cabin.name}</p>

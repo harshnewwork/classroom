@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, ChevronRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ChevronRight, Sprout } from 'lucide-react';
 import { cabins } from '../../data/cabins';
 import { AnimatedSection, StaggerContainer, StaggerItem } from '../ui/AnimatedSection';
 import { SectionLabel } from '../ui/SectionLabel';
@@ -110,7 +110,11 @@ export function Spaces({ onCabinSelect }) {
                             className="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0 font-display font-bold text-sm shadow-xs"
                             style={{ background: tc.bg, color: tc.text }}
                           >
-                            {cabin.badge}
+                            {cabin.badge ? (
+                              <img src={cabin.badge} alt="" aria-hidden="true" className="h-7 w-7 object-contain" />
+                            ) : (
+                              <Sprout size={20} aria-hidden="true" className="text-[#D4E8C2]" />
+                            )}
                           </div>
                           <div>
                             <p className="font-display font-bold text-[#1A1A1A] text-sm group-hover:text-[#8B6914] transition-colors">
