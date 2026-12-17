@@ -108,7 +108,7 @@ export function Spaces({ onCabinSelect }) {
                         <div className="flex items-center gap-3">
                           <div
                             className={cabin.badge
-                              ? "w-16 h-32 rounded-sm overflow-hidden flex-shrink-0"
+                              ? "w-16 h-32 rounded-sm overflow-hidden flex-shrink-0 border border-[#D9C69F] bg-[#F8F0E2] shadow-sm"
                               : "w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0 font-display font-bold text-sm shadow-xs"}
                             style={cabin.badge ? undefined : { background: tc.bg, color: tc.text }}
                           >
